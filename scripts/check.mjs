@@ -8,7 +8,7 @@ const allTrackedFiles = [];
 
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === 'node_modules' || entry.name === '.git' || entry.name === '.vercel') continue;
+    if (entry.name === 'node_modules' || entry.name === '.git' || entry.name === '.vercel' || entry.name === 'public') continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       walk(full);
