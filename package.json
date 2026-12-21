@@ -1,0 +1,16 @@
+{
+  "name": "karachi-badminton-open",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Karachi Badminton Open — Landing page, booking system, mobile-first admin panel, and Supabase-ready Vercel serverless backend.",
+  "scripts": {
+    "dev": "node scripts/local-server.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/api.test.mjs",
+    "build": "node scripts/check.mjs && node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1"
+  }
+}

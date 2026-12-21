@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#101812" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Organizer Admin — Karachi Badminton Open</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <!-- Auth Gate -->
+  <section class="auth-screen" id="auth-screen">
+    <div class="auth-card">
+      <div class="auth-top">
+        <a class="brand" href="/">
+          <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30 25 7M14 34 31 11M20 36 34 17M7 23l16 12M12 16l17 13M18 9l15 13" /></svg></span>
+          <span class="brand-name">KARACHI<span>OPEN</span></span>
+        </a>
+        <span class="mode-badge" id="auth-mode-badge">CHECKING…</span>
+      </div>
+
+      <div class="auth-kicker">ORGANIZER OPERATIONS CONSOLE</div>
+      <h1>Tournament<br>Admin Panel.</h1>
+      <p class="auth-sub" id="auth-subtitle">Manage player bookings, match-day check-in, sponsorship enquiries, and live event settings from your phone or desktop.</p>
+
+      <!-- Live Supabase Email/Password Login -->
+      <form id="supabase-login-form" class="auth-form" hidden>
+        <label>
+          Organizer Email
+          <input type="email" name="email" required placeholder="codingwithrazi@gmail.com" autocomplete="email" />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" required placeholder="Enter Supabase Auth password" autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn btn-lime btn-full" id="login-submit-btn">Sign in to Admin Panel <span>↗</span></button>
+      </form>
+
+      <!-- Preview Mode Gate (Before Supabase Env Vars Are Connected) -->
+      <div id="preview-login-box" class="preview-box" hidden>
+        <div class="preview-note">
+          <strong>Preview Mode Active</strong>
+          <p>Supabase credentials are not connected in Vercel yet. You can test every booking, check-in, WhatsApp follow-up, CSV export, and live settings control right now — and switch to live Supabase Postgres + Auth with zero code changes whenever ready.</p>
+        </div>
+        <button type="button" class="btn btn-lime btn-full" id="enter-preview-btn">Enter Preview Admin Console <span>↗</span></button>
+      </div>
+
+      <div class="auth-error" id="auth-error" role="alert" hidden></div>
+
+      <div class="auth-foot">
+        <a href="/">← Back to public website</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authenticated Admin App Shell -->
+  <div class="app-shell" id="app-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="brand" href="/">
+          <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30 25 7M14 34 31 11M20 36 34 17M7 23l16 12M12 16l17 13M18 9l15 13" /></svg></span>
+          <span class="brand-name">KARACHI<span>ADMIN</span></span>
+        </a>
+        <span class="mode-badge" id="app-mode-badge">PREVIEW MODE</span>
+      </div>
+
+      <nav class="desktop-tabs" aria-label="Admin sections">
+        <button type="button" class="nav-tab active" data-view="overview">Overview</button>
+        <button type="button" class="nav-tab" data-view="players">Players <span class="tab-count" id="nav-count-players">0</span></button>
+        <button type="button" class="nav-tab" data-view="sponsors">Sponsors <span class="tab-count" id="nav-count-sponsors">0</span></button>
+        <button type="button" class="nav-tab" data-view="settings">Settings</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-sm hide-mobile" href="/" target="_blank" rel="noopener noreferrer">View Site ↗</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="refresh-btn" title="Refresh data">Refresh</button>
+        <button type="button" class="btn btn-outline-light btn-sm" id="logout-btn">Sign out</button>
+      </div>
+    </header>
+
+    <div class="preview-strip" id="preview-strip" hidden>
+      <span><strong>Preview Mode:</strong> Showing built-in sample data + live session submissions. Connect Supabase in Vercel to persist across all devices.</span>
+      <button type="button" class="strip-link" data-jump-settings="true">View Supabase Setup →</button>
+    </div>
+
+    <main class="workspace">
+      <!-- VIEW 1: OVERVIEW -->
+      <section class="view-panel active" id="view-overview">
+        <div class="view-header">
+          <div>
+            <div class="view-kicker">01 / DEMAND VALIDATION &amp; PULSE</div>
+            <h2>Demand &amp; Operations Overview</h2>
+          </div>
+          <div class="mode-pill-inline" id="overview-reg-mode">MODE: INTEREST</div>
+        </div>
+
+        <!-- Go / No-Go Demand Validation Scorecard -->
+        <article class="demand-scorecard" id="demand-scorecard">
+          <div class="scorecard-top">
+            <div>
+              <div class="scorecard-kicker">EDITION 01 LAUNCH READINESS</div>
+              <h3 id="verdict-title">Checking demand signals…</h3>
+              <p class="scorecard-summary" id="verdict-summary">Loading live player &amp; sponsor demand data.</p>
+            </div>
+            <span class="verdict-badge" id="verdict-badge">COLLECTING DEMAND</span>
+          </div>
+
+          <div class="scorecard-signals">
+            <div class="signal-box">
+              <div class="signal-head">
+                <span>PLAYER DEMAND GOAL</span>
+                <strong id="sig-player-ratio">0 / 64 (0%)</strong>
+              </div>
+              <div class="signal-track"><div class="signal-fill" id="sig-player-fill" style="width: 0%"></div></div>
+              <small id="sig-entry-pool">Est. entry fee pool: PKR 0</small>
+            </div>
+
+            <div class="signal-box">
+              <div class="signal-head">
+                <span>SPONSOR PIPELINE GOAL</span>
+                <strong id="sig-sponsor-ratio">PKR 0 / PKR 30,000</strong>
+              </div>
+              <div class="signal-track"><div class="signal-fill" id="sig-sponsor-fill" style="width: 0%"></div></div>
+              <small id="sig-sponsor-count">0 brands interested (goal: 5+)</small>
+            </div>
+
+            <div class="signal-box">
+              <div class="signal-head">
+                <span>FEE &amp; DOUBLES SIGNALS</span>
+                <strong id="sig-fee-accept">0 / 0 fee ok</strong>
+              </div>
+              <div class="signal-sub-metrics">
+                <span id="sig-partner-needed">0 need doubles partner</span>
+                <span id="sig-top-area">Top area: —</span>
+              </div>
+              <small>Use top neighborhood below before booking an indoor court.</small>
+            </div>
+          </div>
+
+          <div class="outreach-bar">
+            <span class="outreach-label">QUICK OUTREACH PITCHES</span>
+            <div class="outreach-actions">
+              <button type="button" class="btn btn-lime btn-sm" id="copy-player-pitch-btn">Copy Player WhatsApp Pitch</button>
+              <button type="button" class="btn btn-outline-light btn-sm" id="copy-sponsor-pitch-btn">Copy Sponsor WhatsApp Pitch</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="kpi-grid">
+          <article class="kpi-card kpi-dark">
+            <span class="kpi-label">TOTAL PLAYERS</span>
+            <strong class="kpi-value" id="kpi-total-players">0</strong>
+            <span class="kpi-sub" id="kpi-new-leads">0 new leads</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">CONFIRMED / CAP</span>
+            <strong class="kpi-value" id="kpi-confirmed">0 / 64</strong>
+            <span class="kpi-sub" id="kpi-checked-in">0 checked in courtside</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">PENDING PAYMENT</span>
+            <strong class="kpi-value" id="kpi-pending">0</strong>
+            <span class="kpi-sub" id="kpi-verified-fees">PKR 0 verified fees</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">SPONSOR PIPELINE</span>
+            <strong class="kpi-value" id="kpi-sponsor-pipeline">PKR 0</strong>
+            <span class="kpi-sub" id="kpi-sponsor-confirmed">PKR 0 confirmed</span>
+          </article>
+        </div>
+
+        <div class="overview-grid">
+          <article class="panel-card">
+            <div class="panel-head">
+              <h3>Court Capacity &amp; Format Split</h3>
+              <span class="panel-meta" id="capacity-summary-label">0 spots remaining</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill" id="overview-meter-fill" style="width: 0%"></div>
+            </div>
+            <div class="format-row" id="format-breakdown">
+              <div><span>Singles</span><strong id="fmt-singles">0</strong></div>
+              <div><span>Doubles</span><strong id="fmt-doubles">0</strong></div>
+              <div><span>Either</span><strong id="fmt-either">0</strong></div>
+              <div><span>Waitlisted</span><strong id="fmt-waitlist">0</strong></div>
+            </div>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-head">
+              <h3>Sponsorship Tier Slots</h3>
+              <span class="panel-meta">Confirmed vs Target</span>
+            </div>
+            <div class="tier-slots-list" id="overview-tier-slots"></div>
+          </article>
+        </div>
+
+        <div class="overview-grid">
+          <article class="panel-card">
+            <div class="panel-head">
+              <h3>Karachi Neighborhood Demand</h3>
+              <span class="panel-meta">Where to book the venue</span>
+            </div>
+            <div class="area-bars-list" id="overview-area-bars"></div>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-head">
+              <h3>Skill Flights &amp; Age Demographics</h3>
+              <span class="panel-meta">Bracket design &amp; sponsor deck</span>
+            </div>
+            <div class="format-row skill-row">
+              <div><span>Beginner</span><strong id="skl-beginner">0</strong></div>
+              <div><span>Intermediate</span><strong id="skl-intermediate">0</strong></div>
+              <div><span>Advanced</span><strong id="skl-advanced">0</strong></div>
+            </div>
+            <div class="age-chips" id="overview-age-chips"></div>
+          </article>
+        </div>
+
+        <div class="overview-grid">
+          <article class="panel-card">
+            <div class="panel-head">
+              <h3>Latest Player Entries</h3>
+              <button type="button" class="text-btn" data-jump-view="players">Manage all →</button>
+            </div>
+            <div class="compact-list" id="recent-bookings-list"></div>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-head">
+              <h3>Recent Activity Log</h3>
+              <span class="panel-meta">Audit trail</span>
+            </div>
+            <div class="compact-list" id="recent-activity-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 2: PLAYERS -->
+      <section class="view-panel" id="view-players">
+        <div class="view-header">
+          <div>
+            <div class="view-kicker">02 / ROSTER &amp; CHECK-IN</div>
+            <h2>Player Bookings</h2>
+          </div>
+          <button type="button" class="btn btn-dark btn-sm" id="export-players-btn">Export CSV ↓</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <input type="search" id="player-search" placeholder="Search name, KBO code, WhatsApp, Karachi area…" aria-label="Search players" />
+          </div>
+          <select id="player-format-filter" aria-label="Filter by format">
+            <option value="all">All formats</option>
+            <option value="Singles">Singles</option>
+            <option value="Doubles">Doubles</option>
+            <option value="Either">Either</option>
+          </select>
+        </div>
+
+        <div class="pill-bar" id="player-status-pills" role="tablist" aria-label="Filter by booking status">
+          <button type="button" class="pill active" data-status="all">All</button>
+          <button type="button" class="pill" data-status="new">New</button>
+          <button type="button" class="pill" data-status="contacted">Contacted</button>
+          <button type="button" class="pill" data-status="pending_payment">Pending Payment</button>
+          <button type="button" class="pill" data-status="confirmed">Confirmed</button>
+          <button type="button" class="pill" data-status="waitlisted">Waitlisted</button>
+          <button type="button" class="pill" data-status="checked_in">Checked In</button>
+          <button type="button" class="pill" data-status="cancelled">Cancelled</button>
+        </div>
+
+        <div class="results-bar">
+          <span id="players-result-count">Loading players…</span>
+        </div>
+
+        <div class="cards-grid" id="players-list"></div>
+      </section>
+
+      <!-- VIEW 3: SPONSORS -->
+      <section class="view-panel" id="view-sponsors">
+        <div class="view-header">
+          <div>
+            <div class="view-kicker">03 / BRAND PARTNERSHIPS</div>
+            <h2>Sponsor Enquiries</h2>
+          </div>
+          <button type="button" class="btn btn-dark btn-sm" id="export-sponsors-btn">Export CSV ↓</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <input type="search" id="sponsor-search" placeholder="Search brand, contact person, WhatsApp, tier…" aria-label="Search sponsors" />
+          </div>
+          <select id="sponsor-tier-filter" aria-label="Filter by tier">
+            <option value="all">All tiers</option>
+            <option value="Title Partner">Title Partner</option>
+            <option value="Gold Partner">Gold Partner</option>
+            <option value="Community Partner">Community Partner</option>
+            <option value="Supporting Partner">Supporting Partner</option>
+          </select>
+        </div>
+
+        <div class="pill-bar" id="sponsor-status-pills" role="tablist" aria-label="Filter by sponsor status">
+          <button type="button" class="pill active" data-status="all">All</button>
+          <button type="button" class="pill" data-status="new">New</button>
+          <button type="button" class="pill" data-status="contacted">Contacted</button>
+          <button type="button" class="pill" data-status="negotiating">Negotiating</button>
+          <button type="button" class="pill" data-status="confirmed">Confirmed</button>
+          <button type="button" class="pill" data-status="declined">Declined</button>
+        </div>
+
+        <div class="results-bar">
+          <span id="sponsors-result-count">Loading sponsors…</span>
+        </div>
+
+        <div class="cards-grid" id="sponsors-list"></div>
+      </section>
+
+      <!-- VIEW 4: SETTINGS -->
+      <section class="view-panel" id="view-settings">
+        <div class="view-header">
+          <div>
+            <div class="view-kicker">04 / LIVE EVENT CONTROL</div>
+            <h2>Tournament Settings</h2>
+          </div>
+          <a class="btn btn-dark btn-sm" href="/" target="_blank" rel="noopener noreferrer">Preview Live Site ↗</a>
+        </div>
+
+        <div class="settings-grid">
+          <form class="panel-card settings-form" id="settings-form">
+            <div class="panel-head">
+              <h3>Live Registration &amp; Event Details</h3>
+              <span class="panel-meta">Syncs directly to /</span>
+            </div>
+
+            <fieldset class="mode-fieldset">
+              <legend>Registration Mode</legend>
+              <div class="mode-options">
+                <label class="mode-choice">
+                  <input type="radio" name="registration_mode" value="interest" />
+                  <span><strong>Interest</strong><small>Collect leads, no payment</small></span>
+                </label>
+                <label class="mode-choice">
+                  <input type="radio" name="registration_mode" value="booking_open" />
+                  <span><strong>Booking Open</strong><small>Live slots + payment info</small></span>
+                </label>
+                <label class="mode-choice">
+                  <input type="radio" name="registration_mode" value="waitlist_only" />
+                  <span><strong>Waitlist Only</strong><small>Queue backup entries</small></span>
+                </label>
+                <label class="mode-choice">
+                  <input type="radio" name="registration_mode" value="closed" />
+                  <span><strong>Closed</strong><small>Pause player forms</small></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-row">
+              <label>Event Dates Label<input name="event_dates_label" required placeholder="e.g. Jan 15–19, 2027 · 5-Day Event" /></label>
+              <label>Venue Name<input name="venue_name" required placeholder="e.g. Karachi Sports Complex, DHA" /></label>
+            </div>
+            <div class="form-row">
+              <label>Entry Fee (PKR)<input name="entry_fee_pkr" type="number" min="0" step="50" required /></label>
+              <label>Winner Prize Pool (PKR)<input name="winner_prize_pkr" type="number" min="0" step="500" required /></label>
+            </div>
+            <div class="form-row">
+              <label>Max Players Cap<input name="max_players" type="number" min="2" max="1000" required /></label>
+              <label>Max Doubles Teams<input name="max_doubles_teams" type="number" min="2" max="500" required /></label>
+            </div>
+            <div class="form-row">
+              <label>Organizer Phone / WhatsApp<input name="organizer_phone" required placeholder="03161412633" /></label>
+              <label>Organizer Email<input name="organizer_email" type="email" required placeholder="codingwithrazi@gmail.com" /></label>
+            </div>
+            <label>Payment Instructions (shown when Registration Mode is Booking Open)
+              <textarea name="payment_instructions" rows="3" placeholder="JazzCash / Easypaisa account title, number, and verification note…"></textarea>
+            </label>
+
+            <button type="submit" class="btn btn-lime btn-full" id="save-settings-btn">Save Live Event Settings <span>↗</span></button>
+          </form>
+
+          <aside class="panel-card supabase-card">
+            <div class="panel-head">
+              <h3>Supabase Connection Status</h3>
+              <span class="status-dot-label" id="supabase-status-label">Preview Mode</span>
+            </div>
+            <p class="muted-copy" id="supabase-status-desc">
+              Your database migration (`supabase/migrations/001_initial_schema.sql`), RLS policies, and API layer are already wired and ready. Follow these 3 steps whenever you want to switch from Preview Mode to live Supabase Postgres:
+            </p>
+            <ol class="setup-steps">
+              <li><strong>Run the SQL Migration:</strong> Paste <code>supabase/migrations/001_initial_schema.sql</code> into your Supabase SQL Editor and click Run.</li>
+              <li><strong>Create Organizer Login:</strong> In Supabase Authentication → Users, add your organizer email &amp; password.</li>
+              <li><strong>Add Vercel Env Vars:</strong> Set <code>SUPABASE_URL</code>, <code>SUPABASE_PUBLISHABLE_KEY</code>, <code>SUPABASE_SECRET_KEY</code>, <code>SUPABASE_JWKS_URL</code>, and <code>ADMIN_EMAILS</code> in Vercel Project Settings (legacy <code>SUPABASE_ANON_KEY</code> / <code>SUPABASE_SERVICE_ROLE_KEY</code> also work), then redeploy.</li>
+            </ol>
+            <div class="env-checklist">
+              <div class="env-chip">SUPABASE_URL</div>
+              <div class="env-chip">SUPABASE_PUBLISHABLE_KEY</div>
+              <div class="env-chip">SUPABASE_SECRET_KEY</div>
+              <div class="env-chip">SUPABASE_JWKS_URL</div>
+              <div class="env-chip">ADMIN_EMAILS</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile admin navigation">
+      <button type="button" class="mob-tab active" data-view="overview">
+        <span class="mob-tab-code">01</span>
+        <span>Overview</span>
+      </button>
+      <button type="button" class="mob-tab" data-view="players">
+        <span class="mob-tab-code">02</span>
+        <span>Players</span>
+      </button>
+      <button type="button" class="mob-tab" data-view="sponsors">
+        <span class="mob-tab-code">03</span>
+        <span>Sponsors</span>
+      </button>
+      <button type="button" class="mob-tab" data-view="settings">
+        <span class="mob-tab-code">04</span>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
