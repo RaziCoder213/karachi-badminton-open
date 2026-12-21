@@ -30,8 +30,26 @@ let liveAvailability = {
     remaining_slots: 64,
     is_full: false
   },
+  demand: {
+    player_count: 0,
+    player_target: 64,
+    player_progress_pct: 0,
+    sponsor_interest_count: 0,
+    sponsor_target: 5,
+    formats: { Singles: 0, Doubles: 0, Either: 0 },
+    top_areas: []
+  },
   sponsor_tiers: []
 };
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 function formatPkr(amount) {
   return `PKR ${Number(amount || 0).toLocaleString('en-PK')}`;
@@ -42,6 +60,14 @@ function toWaNumber(phone) {
   if (digits.startsWith('03') && digits.length === 11) return `92${digits.slice(1)}`;
   if (digits.startsWith('92')) return digits;
   return digits || '923161412633';
+}
+
+function getShareSiteUrl() {
+  try {
+    return `${window.location.origin}/`;
+  } catch {
+    return 'https://karachi-badminton-open.vercel.app/';
+  }
 }
 
 function activatePanel(panelId) {
@@ -90,6 +116,82 @@ playerForm.querySelectorAll('input[name="format"]').forEach(radio => {
   radio.addEventListener('change', syncPartnerVisibility);
 });
 
+function renderDemandPulse(data) {
+  const s = data.settings;
+  const c = data.counts;
+  const d = data.demand || {
+    player_count: c.total_interest_and_bookings,
+    player_target: s.max_players,
+    player_progress_pct: Math.min(100, Math.round((c.total_interest_and_bookings / Math.max(1, s.max_players)) * 100)),
+    sponsor_interest_count: 0,
+    sponsor_target: 5,
+    formats: { Singles: 0, Doubles: 0, Either: 0 },
+    top_areas: []
+  };
+
+  const heroPlayersStat = document.getElementById('hero-players-stat');
+  const heroSlotsLabel = document.getElementById('hero-slots-label');
+  const heroSponsorsStat = document.getElementById('hero-sponsors-stat');
+  const heroSponsorsLabel = document.getElementById('hero-sponsors-label');
+  const heroFeeStat = document.getElementById('hero-fee-stat');
+  const heroFeeLabel = document.getElementById('hero-fee-label');
+
+  if (s.registration_mode === 'booking_open') {
+    heroPlayersStat.textContent = `${c.remaining_slots} / ${s.max_players}`;
+    heroSlotsLabel.textContent = 'PLAYER SPOTS LEFT';
+    heroFeeStat.textContent = formatPkr(s.entry_fee_pkr);
+    heroFeeLabel.textContent = 'ENTRY FEE';
+  } else {
+    heroPlayersStat.textContent = `${d.player_count} / ${d.player_target}`;
+    heroSlotsLabel.textContent = 'PLAYERS IN SO FAR';
+    heroFeeStat.textContent = 'PKR 0';
+    heroFeeLabel.textContent = 'DUE TODAY';
+  }
+  heroSponsorsStat.textContent = String(d.sponsor_interest_count);
+  heroSponsorsLabel.textContent = d.sponsor_interest_count === 1 ? 'BRAND INTERESTED' : 'BRANDS INTERESTED';
+
+  const pulseStatusTag = document.getElementById('pulse-status-tag');
+  const pulseRatio = document.getElementById('pulse-player-ratio');
+  const pulsePct = document.getElementById('pulse-player-pct');
+  const pulseFill = document.getElementById('pulse-meter-fill');
+  const pulseSingles = document.getElementById('pulse-singles');
+  const pulseDoubles = document.getElementById('pulse-doubles');
+  const pulseEither = document.getElementById('pulse-either');
+  const pulseSponsors = document.getElementById('pulse-sponsors');
+  const pulseAreaChips = document.getElementById('pulse-area-chips');
+  const pulseFootNote = document.getElementById('pulse-foot-note');
+
+  pulseRatio.textContent = `${d.player_count} / ${d.player_target}`;
+  pulsePct.textContent =
+    d.player_count === 0
+      ? `Be among the first ${d.player_target} founding players`
+      : `${d.player_progress_pct}% toward ${d.player_target}-player launch goal`;
+  pulseFill.style.width = `${Math.max(6, d.player_progress_pct)}%`;
+  pulseSingles.textContent = String(d.formats?.Singles ?? 0);
+  pulseDoubles.textContent = String(d.formats?.Doubles ?? 0);
+  pulseEither.textContent = String(d.formats?.Either ?? 0);
+  pulseSponsors.textContent = String(d.sponsor_interest_count ?? 0);
+
+  if (s.registration_mode === 'booking_open') {
+    pulseStatusTag.textContent = 'LAUNCHED · BOOKING OPEN';
+    pulseFootNote.textContent = `Venue locked: ${s.venue_name} · ${c.remaining_slots} spots remaining.`;
+  } else if (d.player_progress_pct >= 80) {
+    pulseStatusTag.textContent = 'NEAR LAUNCH THRESHOLD';
+    pulseFootNote.textContent = 'Almost at goal — add your name to lock 48-hour priority access.';
+  } else {
+    pulseStatusTag.textContent = 'DEMAND CHECK ACTIVE';
+    pulseFootNote.textContent = 'Zero payment collected until venue & dates officially lock.';
+  }
+
+  if (Array.isArray(d.top_areas) && d.top_areas.length > 0) {
+    pulseAreaChips.innerHTML = d.top_areas
+      .map(item => `<span class="area-chip">${escapeHtml(item.area)} · ${item.count}</span>`)
+      .join('');
+  } else {
+    pulseAreaChips.innerHTML = '<span class="area-chip">First sign-ups decide the Karachi venue zone</span>';
+  }
+}
+
 function renderAvailability(data) {
   liveAvailability = data;
   const s = data.settings;
@@ -98,12 +200,15 @@ function renderAvailability(data) {
   const feeStr = formatPkr(s.entry_fee_pkr);
   const prizeStr = formatPkr(s.winner_prize_pkr);
 
-  document.getElementById('hero-max-players').textContent = String(s.max_players);
+  renderDemandPulse(data);
+
   document.getElementById('strip-dates').textContent = s.event_dates_label.toUpperCase();
-  document.getElementById('strip-players').textContent = `${s.max_players} PLAYERS`;
-  document.getElementById('strip-teams').textContent = `${s.max_doubles_teams} TEAMS`;
+  document.getElementById('strip-players').textContent =
+    s.registration_mode === 'interest' ? `${s.max_players} PLAYER GOAL` : `${s.max_players} PLAYERS`;
+  document.getElementById('strip-teams').textContent = `${s.max_doubles_teams} DOUBLES TEAMS`;
   document.getElementById('strip-venue').textContent = s.venue_name;
-  document.getElementById('strip-venue-sub').textContent = 'Karachi tournament court';
+  document.getElementById('strip-venue-sub').textContent =
+    s.registration_mode === 'interest' ? 'Zone picked from player sign-ups' : 'Karachi tournament court';
   document.getElementById('prize-amount').textContent = prizeStr;
   document.getElementById('prize-entry-fee').textContent = feeStr;
 
@@ -128,6 +233,7 @@ function renderAvailability(data) {
   const capacityFill = document.getElementById('capacity-fill');
   const capacityMeta = document.getElementById('capacity-meta');
   const paymentInstructionsText = document.getElementById('payment-instructions-text');
+  const zeroRiskNote = document.getElementById('zero-risk-note');
 
   paymentInstructionsText.textContent =
     s.payment_instructions ||
@@ -138,7 +244,6 @@ function renderAvailability(data) {
       ? Math.min(100, Math.max(8, Math.round((c.total_interest_and_bookings / Math.max(1, s.max_players)) * 100)))
       : Math.min(100, Math.max(6, Math.round((c.reserved_slots / Math.max(1, s.max_players)) * 100)));
   capacityFill.style.width = `${pct}%`;
-  capacityMeta.textContent = `${feeStr} entry fee · ${s.venue_name}`;
 
   const playerControls = playerForm.querySelectorAll('input, select, textarea, button');
 
@@ -161,6 +266,8 @@ function renderAvailability(data) {
     legal.textContent = 'You will get a booking reference code immediately. Share it on WhatsApp with your payment reference to confirm.';
     capacityLabel.textContent = 'LIVE BOOKING CAPACITY';
     capacityValue.textContent = `${slotsLeft} / ${s.max_players} spots left`;
+    capacityMeta.textContent = `${feeStr} entry fee · ${s.venue_name}`;
+    zeroRiskNote.hidden = true;
     paymentDetailsBlock.hidden = slotsLeft === 0;
     playerControls.forEach(el => (el.disabled = false));
   } else if (s.registration_mode === 'waitlist_only') {
@@ -175,6 +282,8 @@ function renderAvailability(data) {
     legal.textContent = 'No payment is collected while on the waitlist.';
     capacityLabel.textContent = 'WAITLIST QUEUE';
     capacityValue.textContent = `${c.waitlisted_players} players waiting`;
+    capacityMeta.textContent = `${feeStr} entry fee · ${s.venue_name}`;
+    zeroRiskNote.hidden = false;
     paymentDetailsBlock.hidden = true;
     playerControls.forEach(el => (el.disabled = false));
   } else if (s.registration_mode === 'closed') {
@@ -189,22 +298,26 @@ function renderAvailability(data) {
     legal.textContent = `Questions? Message the organizer on WhatsApp at ${s.organizer_phone}.`;
     capacityLabel.textContent = 'TOURNAMENT ROSTER';
     capacityValue.textContent = `${c.confirmed_players} / ${s.max_players} confirmed`;
+    capacityMeta.textContent = `${feeStr} entry fee · ${s.venue_name}`;
+    zeroRiskNote.hidden = true;
     paymentDetailsBlock.hidden = true;
     playerControls.forEach(el => (el.disabled = true));
   } else {
-    // interest mode
-    announcementText.textContent = 'BUILDING KARACHI’S NEXT BADMINTON COMMUNITY EVENT';
-    announcementCta.innerHTML = 'Register your interest <span aria-hidden="true">↗</span>';
-    pill.textContent = 'INTEREST REGISTRATION OPEN';
+    // interest / demand validation mode
+    announcementText.textContent = `EDITION 01 DEMAND CHECK · ZERO PAYMENT TODAY · ${c.total_interest_and_bookings} / ${s.max_players} PLAYERS IN`;
+    announcementCta.innerHTML = 'Add your name <span aria-hidden="true">↗</span>';
+    pill.textContent = 'FREE DEMAND CHECK OPEN';
     modeCopy.textContent =
-      'This is an interest check, not a paid booking yet. Submit your details to get a KBO reference code and first access when dates & venue lock in.';
-    kicker.textContent = 'PLAYER INTEREST';
-    heading.innerHTML = 'Save your spot<br>on the interest list.';
-    feeLabel.textContent = `I’m interested in participating if the estimated entry fee is ${feeStr}.`;
-    submitBtn.innerHTML = 'Submit player interest <span>↗</span>';
-    legal.textContent = 'Submitting this form does not require payment today. You will receive a reference code instantly.';
-    capacityLabel.textContent = 'COMMUNITY INTEREST';
-    capacityValue.textContent = `${c.total_interest_and_bookings} / ${s.max_players} target`;
+      'This is a free demand check — zero payment today. Add your name in 30 seconds to get a KBO reference code and 48-hour priority access once Karachi hits target.';
+    kicker.textContent = 'PLAYER DEMAND CHECK · FREE';
+    heading.innerHTML = 'Count me in for<br>Karachi Open 01.';
+    feeLabel.textContent = `Count me in if Edition 01 launches at an estimated entry fee of ${feeStr} (zero payment due today).`;
+    submitBtn.innerHTML = 'Add my name to Founding List <span>↗</span>';
+    legal.textContent = 'Free demand check — no payment today. You’ll get an instant KBO code and a 1-tap WhatsApp invite for your badminton group.';
+    capacityLabel.textContent = 'LAUNCH DEMAND GOAL';
+    capacityValue.textContent = `${c.total_interest_and_bookings} / ${s.max_players} players in`;
+    capacityMeta.textContent = `Est. fee ${feeStr} (paid only if we launch) · ${s.venue_name}`;
+    zeroRiskNote.hidden = false;
     paymentDetailsBlock.hidden = true;
     playerControls.forEach(el => (el.disabled = false));
   }
@@ -234,20 +347,26 @@ async function loadAvailability() {
   }
 }
 
-function renderReceipt(container, { code, statusLabel, summary, organizerPhone, waText }) {
+function renderReceipt(container, { code, statusLabel, summary, organizerPhone, waText, groupShareText, groupShareLabel }) {
   container.classList.remove('is-error');
   container.classList.add('show');
   const waUrl = `https://wa.me/${toWaNumber(organizerPhone)}?text=${encodeURIComponent(waText)}`;
+  const shareUrl = groupShareText ? `https://wa.me/?text=${encodeURIComponent(groupShareText)}` : '';
   container.innerHTML = `
     <div class="receipt-card">
       <div class="receipt-head">
-        <span class="receipt-code">${code}</span>
-        <span class="receipt-badge">${statusLabel}</span>
+        <span class="receipt-code">${escapeHtml(code)}</span>
+        <span class="receipt-badge">${escapeHtml(statusLabel)}</span>
       </div>
-      <div>${summary}</div>
+      <div>${escapeHtml(summary)}</div>
       <div class="receipt-actions">
-        <button type="button" class="receipt-btn secondary" data-copy-code="${code}">Copy code</button>
+        ${
+          shareUrl
+            ? `<a class="receipt-btn share" href="${shareUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(groupShareLabel || 'Share on WhatsApp')} ↗</a>`
+            : ''
+        }
         <a class="receipt-btn" href="${waUrl}" target="_blank" rel="noopener noreferrer">WhatsApp Organizer ↗</a>
+        <button type="button" class="receipt-btn secondary" data-copy-code="${escapeHtml(code)}">Copy code</button>
       </div>
     </div>
   `;
@@ -288,13 +407,14 @@ playerForm.addEventListener('submit', async event => {
 
   const originalHtml = submitBtn.innerHTML;
   submitBtn.disabled = true;
-  submitBtn.textContent = 'Submitting registration…';
+  submitBtn.textContent = 'Recording your interest…';
 
   try {
+    const payload = formToPayload(playerForm);
     const res = await fetch('/api/bookings', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formToPayload(playerForm))
+      body: JSON.stringify(payload)
     });
     const data = await res.json();
     if (!res.ok || !data.ok) {
@@ -303,31 +423,38 @@ playerForm.addEventListener('submit', async event => {
     }
 
     const b = data.booking;
+    const areaLabel = b.karachi_area || payload.area || 'Karachi';
     const statusMap = {
-      new: 'INTEREST RECORDED',
+      new: 'FOUNDING LIST · DEMAND RECORDED',
       pending_payment: 'SPOT RESERVED · PENDING PAYMENT',
       waitlisted: 'WAITLISTED',
       confirmed: 'CONFIRMED'
     };
     const label = statusMap[b.booking_status] || b.booking_status.toUpperCase();
+    const feeStr = formatPkr(data.entry_fee_pkr);
     const summary =
       b.booking_status === 'pending_payment'
-        ? `Thanks, ${b.full_name}! Your ${b.play_format} slot is temporarily held. Share code ${b.booking_code} with your ${formatPkr(data.entry_fee_pkr)} payment reference on WhatsApp to confirm.`
+        ? `Thanks, ${b.full_name}! Your ${b.play_format} slot is temporarily held. Share code ${b.booking_code} with your ${feeStr} payment reference on WhatsApp to confirm.`
         : b.booking_status === 'waitlisted'
           ? `Thanks, ${b.full_name}! You’re on the priority waitlist (${b.play_format}). Keep reference ${b.booking_code} — we’ll WhatsApp you if a court slot opens.`
-          : `Thanks, ${b.full_name}! Your Karachi Open player interest (${b.play_format}) is logged under reference ${b.booking_code}. We’ll message you on WhatsApp with confirmed dates and venue.`;
+          : `You’re on the Founding List, ${b.full_name}! Your ${b.play_format} vote (${areaLabel}) is logged under ${b.booking_code} — zero payment today. Invite your badminton group below to help Karachi hit the launch goal faster!`;
+
+    const siteUrl = getShareSiteUrl();
+    const groupShareText = `Just added my name for the Karachi Badminton Open (Edition 01) demand check! Zero payment today — skill-grouped Singles & Doubles, est. ${feeStr} entry, PKR ${Number(liveAvailability.settings.winner_prize_pkr || 15000).toLocaleString('en-PK')} target prize. If 64+ Karachi players sign up, they’re locking an indoor court near the top-voted area. Add your name in 30s: ${siteUrl}`;
 
     renderReceipt(msgEl, {
       code: b.booking_code,
       statusLabel: label,
       summary,
       organizerPhone: data.organizer_phone,
-      waText: `Salam! I registered for Karachi Badminton Open (${b.play_format}). Name: ${b.full_name}, Booking Code: ${b.booking_code}.`
+      waText: `Salam! I joined the Karachi Badminton Open Edition 01 list (${b.play_format}, ${areaLabel}). Name: ${b.full_name}, Code: ${b.booking_code}.`,
+      groupShareText,
+      groupShareLabel: 'Invite Badminton Group (WhatsApp)'
     });
 
     playerForm.reset();
     syncPartnerVisibility();
-    showToast(`Registration saved · Reference ${b.booking_code}`);
+    showToast(`You’re on the Founding List · ${b.booking_code}`);
     loadAvailability();
   } catch {
     renderFormError(msgEl, 'Network error while submitting. Please check your connection and try again.');
@@ -346,7 +473,7 @@ sponsorForm.addEventListener('submit', async event => {
 
   const originalHtml = submitBtn.innerHTML;
   submitBtn.disabled = true;
-  submitBtn.textContent = 'Sending enquiry…';
+  submitBtn.textContent = 'Sending sponsor interest…';
 
   try {
     const res = await fetch('/api/sponsors', {
@@ -361,16 +488,20 @@ sponsorForm.addEventListener('submit', async event => {
     }
 
     const s = data.sponsor;
+    const siteUrl = getShareSiteUrl();
     renderReceipt(msgEl, {
       code: s.reference_code,
-      statusLabel: 'ENQUIRY RECEIVED',
-      summary: `Thank you! Your sponsorship enquiry for ${s.business_name} (${s.tier_selected}) is logged under ${s.reference_code}. Our organizer team will reach out on WhatsApp.`,
+      statusLabel: 'NON-BINDING HOLD LOGGED',
+      summary: `Thank you, ${s.contact_name}! Non-binding partner interest for ${s.business_name} (${s.tier_selected}) is logged under ${s.reference_code}. Zero commitment today — we’ll share verified Karachi player numbers and venue details on WhatsApp.`,
       organizerPhone: data.organizer_phone,
-      waText: `Salam! We submitted a Karachi Badminton Open sponsorship enquiry for ${s.business_name} (${s.tier_selected}). Ref: ${s.reference_code}.`
+      waText: `Salam! We registered non-binding sponsorship interest for Karachi Badminton Open on behalf of ${s.business_name} (${s.tier_selected}). Ref: ${s.reference_code}.`,
+      groupShareText: `Take a look at Karachi Badminton Open (Edition 01) — affordable local sponsorship tiers (PKR 2,500–25,000, zero payment until player demand locks): ${siteUrl}#sponsors`,
+      groupShareLabel: 'Share Brief With Team (WhatsApp)'
     });
 
     sponsorForm.reset();
-    showToast(`Sponsor enquiry sent · Reference ${s.reference_code}`);
+    showToast(`Sponsor interest logged · ${s.reference_code}`);
+    loadAvailability();
   } catch {
     renderFormError(msgEl, 'Network error while submitting. Please try again.');
   } finally {

@@ -407,9 +407,14 @@ h1 em {
 
 .intro-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 10%;
-  margin-top: 35px;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: start;
+  margin-top: 32px;
+}
+
+.intro-left h2 {
+  margin-bottom: 24px;
 }
 
 .intro h2,
@@ -431,24 +436,215 @@ h1 em {
 }
 
 .intro-copy {
-  max-width: 460px;
+  max-width: 480px;
   padding-top: 8px;
 }
 
 .intro-copy p {
   font-size: 15px;
-  line-height: 1.85;
-  color: #4a5448;
+  line-height: 1.8;
+  color: #424d40;
 }
 
 .arrow-link {
   display: inline-flex;
   gap: 24px;
-  margin-top: 18px;
+  margin-top: 14px;
   font-size: 13px;
   font-weight: 700;
   border-bottom: 1px solid var(--ink);
   padding: 8px 0 10px;
+}
+
+/* Live Demand Pulse Card */
+.demand-pulse-card {
+  background: var(--ink);
+  color: white;
+  padding: 30px 28px;
+  border: 1px solid #263327;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pulse-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pulse-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--lime);
+}
+
+.pulse-status {
+  padding: 4px 10px;
+  background: rgba(201, 243, 107, 0.14);
+  border: 1px solid rgba(201, 243, 107, 0.35);
+  color: var(--lime);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.pulse-main-metric {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pulse-main-metric strong {
+  font: 700 clamp(32px, 4vw, 44px)/1 var(--display);
+  letter-spacing: -0.04em;
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+
+.pulse-main-metric span {
+  font-size: 12px;
+  color: #b7c4b4;
+  font-weight: 600;
+}
+
+.pulse-track {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.pulse-fill {
+  height: 100%;
+  background: var(--lime);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pulse-split {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pulse-split > div {
+  padding: 14px 8px 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pulse-split > div + div {
+  padding-left: 12px;
+}
+
+.pulse-split > div:last-child {
+  border-right: 0;
+}
+
+.pulse-split span {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #9fad9c;
+  font-weight: 700;
+}
+
+.pulse-split strong {
+  font: 600 22px var(--display);
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+
+.pulse-areas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pulse-areas-label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #9fad9c;
+  font-weight: 700;
+}
+
+.pulse-area-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.area-chip {
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 12px;
+  color: #e4ece2;
+  font-weight: 500;
+}
+
+.pulse-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #c2cdc0;
+  padding-top: 4px;
+}
+
+.pulse-foot .live-dot {
+  background: var(--lime);
+}
+
+/* 3-Step Launch Roadmap */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 64px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.roadmap-step {
+  padding: 28px 26px 28px 0;
+  border-right: 1px solid var(--line);
+}
+
+.roadmap-step + .roadmap-step {
+  padding-left: 26px;
+}
+
+.roadmap-step:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.roadmap-num {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #46602a;
+  margin-bottom: 12px;
+}
+
+.roadmap-step h3 {
+  font: 600 22px var(--display);
+  letter-spacing: -0.04em;
+  margin: 0 0 10px;
+}
+
+.roadmap-step p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #475244;
+  margin: 0;
 }
 
 .event-strip {
@@ -547,7 +743,7 @@ h1 em {
 .photo-three {
   background-image:
     linear-gradient(0deg, rgba(8, 18, 11, 0.45), transparent),
-    url('https://images.unsplash.com/photo-1613918431703-aa50889e3be6?auto=format&fit=crop&w=900&q=80');
+    url('https://images.unsplash.com/photo-1613918108466-292b78a8ef95?auto=format&fit=crop&w=900&q=80');
 }
 
 .visual-label {
@@ -596,6 +792,46 @@ h1 em {
   color: #4f594b;
   line-height: 1.7;
   margin: 0;
+}
+
+/* Skill-Grouped Flights Strip */
+.flights-strip {
+  margin-top: 20px;
+  background: #f7f8f3;
+  border: 1px solid #d5dbd0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.flight-item {
+  padding: 24px 22px;
+  border-right: 1px solid #d5dbd0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.flight-item:last-child {
+  border-right: 0;
+}
+
+.flight-item span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #4c6430;
+}
+
+.flight-item strong {
+  font: 600 19px var(--display);
+  letter-spacing: -0.03em;
+}
+
+.flight-item p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #4d584a;
 }
 
 .prize-banner {
@@ -659,9 +895,36 @@ h1 em {
 .sponsor-benefits {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin: 60px 0 85px;
+  margin: 56px 0 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
+}
+
+.sponsor-fit-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding: 18px 0;
+  margin-bottom: 64px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.fit-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--ink);
+  background: var(--lime);
+  padding: 5px 10px;
+  flex: none;
+}
+
+.fit-list {
+  color: #404c3e;
+  font-weight: 500;
+  line-height: 1.6;
 }
 
 .sponsor-benefits > div {
@@ -1034,6 +1297,23 @@ h1 em {
   line-height: 1.5;
 }
 
+.guarantee-note {
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid var(--lime);
+  font-size: 12px;
+  line-height: 1.6;
+  color: #cdd6cb;
+  position: relative;
+  z-index: 1;
+}
+
+.guarantee-note strong {
+  color: var(--lime);
+}
+
 .form-side-foot {
   margin-top: auto;
   padding-top: 24px;
@@ -1322,7 +1602,7 @@ h1 em {
 }
 
 .receipt-btn {
-  min-height: 40px;
+  min-height: 42px;
   padding: 8px 14px;
   font-size: 12px;
   font-weight: 700;
@@ -1333,6 +1613,12 @@ h1 em {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+
+.receipt-btn.share {
+  background: var(--lime);
+  color: var(--ink);
+  border-color: var(--ink);
 }
 
 .receipt-btn.secondary {
@@ -1507,6 +1793,30 @@ h1 em {
   .event-strip {
     padding: 25px 7%;
   }
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .roadmap-grid,
+  .flights-strip {
+    grid-template-columns: 1fr;
+  }
+  .roadmap-step,
+  .roadmap-step + .roadmap-step {
+    padding: 22px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .roadmap-step:last-child {
+    border-bottom: 0;
+  }
+  .flight-item {
+    border-right: 0;
+    border-bottom: 1px solid #d5dbd0;
+  }
+  .flight-item:last-child {
+    border-bottom: 0;
+  }
   .tier-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1622,7 +1932,27 @@ h1 em {
   }
   .intro-grid {
     grid-template-columns: 1fr;
-    gap: 25px;
+    gap: 28px;
+  }
+  .demand-pulse-card {
+    padding: 22px 18px;
+  }
+  .pulse-split {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pulse-split > div {
+    padding: 12px 10px 12px 0;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .pulse-split > div + div {
+    padding-left: 0;
+  }
+  .pulse-split > div:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+  .roadmap-grid {
+    margin-top: 42px;
   }
   .intro h2,
   .section-heading h2,
@@ -1677,7 +2007,10 @@ h1 em {
   }
   .sponsor-benefits {
     grid-template-columns: 1fr;
-    margin: 40px 0 56px;
+    margin: 40px 0 0;
+  }
+  .sponsor-fit-bar {
+    margin-bottom: 44px;
   }
   .sponsor-benefits > div,
   .sponsor-benefits > div + div {

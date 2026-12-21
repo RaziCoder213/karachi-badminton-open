@@ -440,6 +440,214 @@ textarea {
   text-transform: uppercase;
 }
 
+/* Demand Validation Scorecard */
+.demand-scorecard {
+  background: var(--ink);
+  color: white;
+  border: 1px solid #263327;
+  padding: 24px;
+  margin-bottom: 18px;
+  display: grid;
+  gap: 20px;
+}
+
+.scorecard-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.scorecard-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--lime);
+}
+
+.scorecard-top h3 {
+  font: 700 clamp(20px, 3vw, 26px)/1.15 var(--display);
+  letter-spacing: -0.04em;
+  margin: 6px 0 6px;
+}
+
+.scorecard-summary {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #c2cdc0;
+  max-width: 720px;
+}
+
+.verdict-badge {
+  padding: 7px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: rgba(201, 243, 107, 0.15);
+  border: 1px solid rgba(201, 243, 107, 0.4);
+  color: var(--lime);
+  white-space: nowrap;
+}
+
+.verdict-badge.is-ready {
+  background: var(--lime);
+  color: var(--ink);
+  border-color: var(--lime);
+}
+
+.scorecard-signals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.signal-box {
+  background: var(--ink2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.signal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.signal-head span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #9fad9c;
+}
+
+.signal-head strong {
+  font: 700 14px var(--display);
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+
+.signal-track {
+  height: 7px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.signal-fill {
+  height: 100%;
+  background: var(--lime);
+  transition: width 0.35s ease;
+}
+
+.signal-box small {
+  font-size: 12px;
+  color: #b5c1b2;
+  line-height: 1.45;
+}
+
+.signal-sub-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.signal-sub-metrics span {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #dce4da;
+}
+
+.outreach-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.outreach-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #9fad9c;
+}
+
+.outreach-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Neighborhood Demand Bars & Skill Split */
+.area-bars-list {
+  display: grid;
+  gap: 10px;
+}
+
+.area-bar-row {
+  display: grid;
+  gap: 5px;
+}
+
+.area-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.area-bar-head strong {
+  font: 600 13px var(--display);
+}
+
+.area-bar-head span {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.area-bar-track {
+  height: 7px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+
+.area-bar-fill {
+  height: 100%;
+  background: var(--ink);
+}
+
+.skill-row {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 14px;
+}
+
+.age-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.age-chip {
+  padding: 6px 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  color: #313d2e;
+  font-variant-numeric: tabular-nums;
+}
+
 /* KPI Grid */
 .kpi-grid {
   display: grid;
@@ -1022,6 +1230,9 @@ textarea {
 
 /* Responsive Tablet & Mobile */
 @media (max-width: 1040px) {
+  .scorecard-signals {
+    grid-template-columns: 1fr;
+  }
   .kpi-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1109,6 +1320,18 @@ textarea {
 }
 
 @media (max-width: 560px) {
+  .demand-scorecard {
+    padding: 18px 14px;
+  }
+  .outreach-actions {
+    width: 100%;
+  }
+  .outreach-actions .btn {
+    flex: 1 1 100%;
+  }
+  .skill-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
   .kpi-grid {
     grid-template-columns: 1fr 1fr;
     gap: 10px;

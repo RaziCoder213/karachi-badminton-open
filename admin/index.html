@@ -92,11 +92,63 @@
       <section class="view-panel active" id="view-overview">
         <div class="view-header">
           <div>
-            <div class="view-kicker">01 / TOURNAMENT PULSE</div>
-            <h2>Operations Overview</h2>
+            <div class="view-kicker">01 / DEMAND VALIDATION &amp; PULSE</div>
+            <h2>Demand &amp; Operations Overview</h2>
           </div>
           <div class="mode-pill-inline" id="overview-reg-mode">MODE: INTEREST</div>
         </div>
+
+        <!-- Go / No-Go Demand Validation Scorecard -->
+        <article class="demand-scorecard" id="demand-scorecard">
+          <div class="scorecard-top">
+            <div>
+              <div class="scorecard-kicker">EDITION 01 LAUNCH READINESS</div>
+              <h3 id="verdict-title">Checking demand signals…</h3>
+              <p class="scorecard-summary" id="verdict-summary">Loading live player &amp; sponsor demand data.</p>
+            </div>
+            <span class="verdict-badge" id="verdict-badge">COLLECTING DEMAND</span>
+          </div>
+
+          <div class="scorecard-signals">
+            <div class="signal-box">
+              <div class="signal-head">
+                <span>PLAYER DEMAND GOAL</span>
+                <strong id="sig-player-ratio">0 / 64 (0%)</strong>
+              </div>
+              <div class="signal-track"><div class="signal-fill" id="sig-player-fill" style="width: 0%"></div></div>
+              <small id="sig-entry-pool">Est. entry fee pool: PKR 0</small>
+            </div>
+
+            <div class="signal-box">
+              <div class="signal-head">
+                <span>SPONSOR PIPELINE GOAL</span>
+                <strong id="sig-sponsor-ratio">PKR 0 / PKR 30,000</strong>
+              </div>
+              <div class="signal-track"><div class="signal-fill" id="sig-sponsor-fill" style="width: 0%"></div></div>
+              <small id="sig-sponsor-count">0 brands interested (goal: 5+)</small>
+            </div>
+
+            <div class="signal-box">
+              <div class="signal-head">
+                <span>FEE &amp; DOUBLES SIGNALS</span>
+                <strong id="sig-fee-accept">0 / 0 fee ok</strong>
+              </div>
+              <div class="signal-sub-metrics">
+                <span id="sig-partner-needed">0 need doubles partner</span>
+                <span id="sig-top-area">Top area: —</span>
+              </div>
+              <small>Use top neighborhood below before booking an indoor court.</small>
+            </div>
+          </div>
+
+          <div class="outreach-bar">
+            <span class="outreach-label">QUICK OUTREACH PITCHES</span>
+            <div class="outreach-actions">
+              <button type="button" class="btn btn-lime btn-sm" id="copy-player-pitch-btn">Copy Player WhatsApp Pitch</button>
+              <button type="button" class="btn btn-outline-light btn-sm" id="copy-sponsor-pitch-btn">Copy Sponsor WhatsApp Pitch</button>
+            </div>
+          </div>
+        </article>
 
         <div class="kpi-grid">
           <article class="kpi-card kpi-dark">
@@ -144,6 +196,29 @@
               <span class="panel-meta">Confirmed vs Target</span>
             </div>
             <div class="tier-slots-list" id="overview-tier-slots"></div>
+          </article>
+        </div>
+
+        <div class="overview-grid">
+          <article class="panel-card">
+            <div class="panel-head">
+              <h3>Karachi Neighborhood Demand</h3>
+              <span class="panel-meta">Where to book the venue</span>
+            </div>
+            <div class="area-bars-list" id="overview-area-bars"></div>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-head">
+              <h3>Skill Flights &amp; Age Demographics</h3>
+              <span class="panel-meta">Bracket design &amp; sponsor deck</span>
+            </div>
+            <div class="format-row skill-row">
+              <div><span>Beginner</span><strong id="skl-beginner">0</strong></div>
+              <div><span>Intermediate</span><strong id="skl-intermediate">0</strong></div>
+              <div><span>Advanced</span><strong id="skl-advanced">0</strong></div>
+            </div>
+            <div class="age-chips" id="overview-age-chips"></div>
           </article>
         </div>
 

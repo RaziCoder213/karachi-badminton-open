@@ -279,6 +279,63 @@ function renderOverview() {
   document.getElementById('fmt-either').textContent = String(ov.formats.Either || 0);
   document.getElementById('fmt-waitlist').textContent = String(k.waitlisted_players || 0);
 
+  const dv = ov.demand_validation || null;
+  if (dv) {
+    const verdictBadge = document.getElementById('verdict-badge');
+    const verdictTitle = document.getElementById('verdict-title');
+    const verdictSummary = document.getElementById('verdict-summary');
+
+    verdictBadge.textContent = dv.verdict_label;
+    verdictBadge.classList.toggle('is-ready', dv.verdict === 'ready_to_launch');
+    verdictTitle.textContent =
+      dv.verdict === 'ready_to_launch'
+        ? 'Green-Light Signal: Ready to Lock Venue & Launch'
+        : dv.verdict === 'promising_traction'
+          ? 'Traction Building: Push Club Shares & Warm Sponsors'
+          : 'Demand Test Active: Build Momentum Before Venue Deposit';
+    verdictSummary.textContent = dv.verdict_summary;
+
+    document.getElementById('sig-player-ratio').textContent = `${dv.player_count} / ${dv.player_target} (${dv.player_goal_pct}%)`;
+    document.getElementById('sig-player-fill').style.width = `${Math.max(4, dv.player_goal_pct)}%`;
+    document.getElementById('sig-entry-pool').textContent = `Est. entry fee pool: ${formatPkr(dv.estimated_entry_revenue_pkr)}`;
+
+    document.getElementById('sig-sponsor-ratio').textContent = `${formatPkr(dv.sponsor_pipeline_pkr)} / ${formatPkr(dv.sponsor_goal_pkr)}`;
+    document.getElementById('sig-sponsor-fill').style.width = `${Math.max(4, dv.sponsor_coverage_pct)}%`;
+    document.getElementById('sig-sponsor-count').textContent = `${dv.sponsor_interest_count} ${dv.sponsor_interest_count === 1 ? 'brand' : 'brands'} interested (goal: ${dv.sponsor_target}+)`;
+
+    document.getElementById('sig-fee-accept').textContent = `${dv.fee_acknowledged_count} / ${dv.player_count} fee ok`;
+    document.getElementById('sig-partner-needed').textContent = `${dv.needs_partner_count} need doubles partner`;
+    document.getElementById('sig-top-area').textContent = dv.top_areas?.[0]
+      ? `Top area: ${dv.top_areas[0].area} (${dv.top_areas[0].count})`
+      : 'Top area: Waiting for data';
+
+    const areaBars = document.getElementById('overview-area-bars');
+    areaBars.innerHTML = dv.top_areas?.length
+      ? dv.top_areas
+          .map(
+            a => `
+          <div class="area-bar-row">
+            <div class="area-bar-head">
+              <strong>${escapeHtml(a.area)}</strong>
+              <span>${a.count} ${a.count === 1 ? 'player' : 'players'} · ${a.pct}%</span>
+            </div>
+            <div class="area-bar-track"><div class="area-bar-fill" style="width: ${Math.max(8, a.pct)}%"></div></div>
+          </div>
+        `
+          )
+          .join('')
+      : '<div class="empty-state">No Karachi area data yet. Share your link to map player demand.</div>';
+
+    document.getElementById('skl-beginner').textContent = String(dv.skill_levels?.Beginner || 0);
+    document.getElementById('skl-intermediate').textContent = String(dv.skill_levels?.Intermediate || 0);
+    document.getElementById('skl-advanced').textContent = String(dv.skill_levels?.Advanced || 0);
+
+    const ageChips = document.getElementById('overview-age-chips');
+    ageChips.innerHTML = Object.entries(dv.age_groups || {})
+      .map(([age, count]) => `<span class="age-chip">${escapeHtml(age)}: ${count}</span>`)
+      .join('');
+  }
+
   const tierWrap = document.getElementById('overview-tier-slots');
   tierWrap.innerHTML = (ov.sponsor_tiers || [])
     .map(
@@ -691,6 +748,32 @@ async function downloadCsv(type) {
 
 document.getElementById('export-players-btn').addEventListener('click', () => downloadCsv('players'));
 document.getElementById('export-sponsors-btn').addEventListener('click', () => downloadCsv('sponsors'));
+
+async function copyOutreachPitch(kind) {
+  const siteUrl = `${window.location.origin}/`;
+  const s = state.settings || {};
+  const dv = state.overview?.demand_validation || {};
+  const feeStr = formatPkr(s.entry_fee_pkr || 1000);
+  const prizeStr = formatPkr(s.winner_prize_pkr || 15000);
+  const playerCount = dv.player_count || 0;
+  const target = dv.player_target || s.max_players || 64;
+  const topArea = dv.top_areas?.[0]?.area || 'DHA / Gulshan / PECHS';
+
+  const text =
+    kind === 'player'
+      ? `Salam everyone! We’re checking demand for Karachi Badminton Open (Edition 01) — a 5-day indoor tournament with Beginner, Intermediate & Advanced skill flights, Singles & Doubles, match photography, and a ${prizeStr} target prize pool.\n\nZero payment today (est. ${feeStr} entry only if we launch). Already ${playerCount}/${target} players in — drop your name & Karachi area in 30 seconds so we pick the closest venue and unlock Edition 01:\n${siteUrl}`
+      : `Salam! We’re validating Karachi Badminton Open (Edition 01) — a 5-day indoor community tournament targeting ${target}+ Karachi players and 150–250 spectators across ${topArea} (already ${playerCount} players signed up).\n\nWe’re opening non-binding Founding Sponsor holds (PKR 2,500–25,000 or product/voucher barter) — zero payment until player demand locks and you approve final dates. Take a quick look at the tiers:\n${siteUrl}#sponsors`;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(kind === 'player' ? 'Player WhatsApp pitch copied ✓' : 'Sponsor WhatsApp pitch copied ✓');
+  } catch {
+    window.prompt('Copy outreach pitch:', text);
+  }
+}
+
+document.getElementById('copy-player-pitch-btn').addEventListener('click', () => copyOutreachPitch('player'));
+document.getElementById('copy-sponsor-pitch-btn').addEventListener('click', () => copyOutreachPitch('sponsor'));
 
 // Navigation & Filters
 document.querySelectorAll('[data-view]').forEach(btn => {

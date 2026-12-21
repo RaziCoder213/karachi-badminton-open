@@ -61,8 +61,15 @@ test('GET /api/health and GET /api/availability return 200 without PII', async (
   assert.equal(avail.ok, true);
   assert.equal(avail.settings.max_players, 64);
   assert.equal(typeof avail.counts.remaining_slots, 'number');
-  // Ensure no player phone numbers leak in availability response
-  assert.equal(JSON.stringify(avail).includes('+923002418811'), false);
+  assert.equal(avail.demand.player_target, 64);
+  assert.equal(typeof avail.demand.player_count, 'number');
+  assert.equal(typeof avail.demand.sponsor_interest_count, 'number');
+  assert.ok(Array.isArray(avail.demand.top_areas));
+  assert.ok(avail.demand.top_areas.some(a => a.area === 'DHA'));
+  // Ensure no player phone numbers or names leak in availability response
+  const rawAvail = JSON.stringify(avail);
+  assert.equal(rawAvail.includes('+923002418811'), false);
+  assert.equal(rawAvail.includes('Hamza Siddiqui'), false);
 });
 
 test('POST /api/bookings validates, creates KBO-P code, and blocks duplicate phone+format', async () => {
@@ -142,12 +149,19 @@ test('Admin auth, overview, booking/sponsor updates, live settings & CSV export'
     'Content-Type': 'application/json'
   };
 
-  // Overview
+  // Overview + Demand Validation Scorecard
   const ovRes = await fetch(`${baseUrl}/api/admin/overview`, { headers });
   assert.equal(ovRes.status, 200);
   const ov = await ovRes.json();
   assert.equal(ov.ok, true);
   assert.ok(ov.kpis.total_players >= 7);
+  assert.ok(ov.demand_validation);
+  assert.ok(['collecting_demand', 'promising_traction', 'ready_to_launch'].includes(ov.demand_validation.verdict));
+  assert.equal(ov.demand_validation.player_count, ov.kpis.total_players);
+  assert.ok(Array.isArray(ov.demand_validation.top_areas));
+  assert.ok(ov.demand_validation.top_areas.length >= 1);
+  assert.equal(typeof ov.demand_validation.skill_levels.Intermediate, 'number');
+  assert.equal(typeof ov.demand_validation.estimated_entry_revenue_pkr, 'number');
 
   // Switch live registration mode to booking_open with max_players = 3 to test waitlist overflow
   const setRes = await fetch(`${baseUrl}/api/admin/settings`, {

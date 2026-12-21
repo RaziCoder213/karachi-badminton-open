@@ -60,6 +60,7 @@ export default async function handler(req, res) {
         id: booking.id,
         booking_code: booking.booking_code,
         full_name: booking.full_name,
+        karachi_area: booking.karachi_area,
         play_format: booking.play_format,
         booking_status: booking.booking_status,
         payment_status: booking.payment_status,
