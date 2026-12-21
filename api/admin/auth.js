@@ -9,7 +9,7 @@ export default async function handler(req, res) {
       return sendJson(res, 503, {
         ok: false,
         mode: 'misconfigured',
-        error: 'Set both SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel environment variables.'
+        error: 'Set both SUPABASE_URL and SUPABASE_SECRET_KEY (or legacy SUPABASE_SERVICE_ROLE_KEY) in Vercel environment variables.'
       });
     }
     return sendJson(res, 200, {
@@ -66,7 +66,7 @@ export default async function handler(req, res) {
   if (!anonClient) {
     return sendJson(res, 503, {
       ok: false,
-      error: 'SUPABASE_ANON_KEY is missing in Vercel environment variables.'
+      error: 'SUPABASE_PUBLISHABLE_KEY (or legacy SUPABASE_ANON_KEY) is missing in Vercel environment variables.'
     });
   }
 

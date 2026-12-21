@@ -318,12 +318,13 @@
             <ol class="setup-steps">
               <li><strong>Run the SQL Migration:</strong> Paste <code>supabase/migrations/001_initial_schema.sql</code> into your Supabase SQL Editor and click Run.</li>
               <li><strong>Create Organizer Login:</strong> In Supabase Authentication → Users, add your organizer email &amp; password.</li>
-              <li><strong>Add 4 Vercel Env Vars:</strong> Set <code>SUPABASE_URL</code>, <code>SUPABASE_ANON_KEY</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code>, and <code>ADMIN_EMAILS</code> in Vercel Project Settings, then redeploy.</li>
+              <li><strong>Add Vercel Env Vars:</strong> Set <code>SUPABASE_URL</code>, <code>SUPABASE_PUBLISHABLE_KEY</code>, <code>SUPABASE_SECRET_KEY</code>, <code>SUPABASE_JWKS_URL</code>, and <code>ADMIN_EMAILS</code> in Vercel Project Settings (legacy <code>SUPABASE_ANON_KEY</code> / <code>SUPABASE_SERVICE_ROLE_KEY</code> also work), then redeploy.</li>
             </ol>
             <div class="env-checklist">
               <div class="env-chip">SUPABASE_URL</div>
-              <div class="env-chip">SUPABASE_ANON_KEY</div>
-              <div class="env-chip">SUPABASE_SERVICE_ROLE_KEY</div>
+              <div class="env-chip">SUPABASE_PUBLISHABLE_KEY</div>
+              <div class="env-chip">SUPABASE_SECRET_KEY</div>
+              <div class="env-chip">SUPABASE_JWKS_URL</div>
               <div class="env-chip">ADMIN_EMAILS</div>
             </div>
           </aside>

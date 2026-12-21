@@ -40,9 +40,11 @@ for (const jsonName of ['package.json', 'vercel.json']) {
   }
 }
 
-// Zero-secret static scan (ensures no hardcoded service role keys, JWTs, or API tokens)
+// Zero-secret static scan (ensures no hardcoded service role keys, sb_secret/publishable keys, JWTs, or API tokens)
 const secretPatterns = [
   /eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[A-Za-z0-9_-]{20,}/,
+  /sb_secret_[A-Za-z0-9_-]{12,}/,
+  /sb_publishable_[A-Za-z0-9_-]{12,}/,
   /sbp_[a-f0-9]{20,}/i,
   /re_[A-Za-z0-9]{24,}/,
   /ghp_[A-Za-z0-9]{20,}/,

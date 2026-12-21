@@ -11,6 +11,6 @@
     "build": "node scripts/check.mjs && node scripts/build.mjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.49.4"
+    "@supabase/supabase-js": "^2.120.1"
   }
 }

@@ -4,13 +4,22 @@ import { createAppServer } from '../scripts/local-server.mjs';
 import { normalizePakistanPhone, validatePlayerBooking } from '../lib/validation.js';
 import { resetPreviewStoreForTests } from '../lib/store.js';
 import { resetRateLimitsForTests, csvEscape } from '../lib/http.js';
+import { getBackendConfig } from '../lib/auth.js';
 
 let server;
 let baseUrl;
 
-test.before(async () => {
+function clearSupabaseEnv() {
   delete process.env.SUPABASE_URL;
+  delete process.env.SUPABASE_PUBLISHABLE_KEY;
+  delete process.env.SUPABASE_SECRET_KEY;
+  delete process.env.SUPABASE_JWKS_URL;
+  delete process.env.SUPABASE_ANON_KEY;
   delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+}
+
+test.before(async () => {
+  clearSupabaseEnv();
   resetPreviewStoreForTests();
   resetRateLimitsForTests();
   server = createAppServer();
@@ -193,4 +202,42 @@ test('Admin auth, overview, booking/sponsor updates, live settings & CSV export'
   const csvText = await csvRes.text();
   assert.ok(csvText.includes('Booking Code,Full Name,WhatsApp'));
   assert.ok(csvText.includes('Omar Farooq'));
+});
+
+test('getBackendConfig supports modern Supabase Publishable/Secret/JWKS keys and legacy aliases', () => {
+  try {
+    clearSupabaseEnv();
+    assert.equal(getBackendConfig().mode, 'demo_preview');
+
+    // Partial configuration (URL only, missing secret key) -> misconfigured
+    process.env.SUPABASE_URL = 'https://example-ref.supabase.co';
+    assert.equal(getBackendConfig().mode, 'misconfigured');
+
+    // Modern Supabase keys (Publishable + Secret + explicit JWKS URL)
+    process.env.SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_demo';
+    process.env.SUPABASE_SECRET_KEY = 'sb_secret_demo';
+    process.env.SUPABASE_JWKS_URL = 'https://example-ref.supabase.co/auth/v1/.well-known/jwks.json';
+    const modern = getBackendConfig();
+    assert.equal(modern.mode, 'supabase');
+    assert.equal(modern.keyFormat, 'modern');
+    assert.equal(modern.supabasePublishableKey, 'sb_publishable_demo');
+    assert.equal(modern.supabaseAnonKey, 'sb_publishable_demo');
+    assert.equal(modern.supabaseSecretKey, 'sb_secret_demo');
+    assert.equal(modern.supabaseServiceKey, 'sb_secret_demo');
+    assert.equal(modern.supabaseJwksUrl, 'https://example-ref.supabase.co/auth/v1/.well-known/jwks.json');
+
+    // Legacy Supabase keys fallback (Anon + Service Role + auto-derived JWKS URL)
+    clearSupabaseEnv();
+    process.env.SUPABASE_URL = 'https://example-ref.supabase.co/';
+    process.env.SUPABASE_ANON_KEY = 'legacy-anon-placeholder';
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'legacy-service-placeholder';
+    const legacy = getBackendConfig();
+    assert.equal(legacy.mode, 'supabase');
+    assert.equal(legacy.keyFormat, 'legacy');
+    assert.equal(legacy.supabasePublishableKey, 'legacy-anon-placeholder');
+    assert.equal(legacy.supabaseSecretKey, 'legacy-service-placeholder');
+    assert.equal(legacy.supabaseJwksUrl, 'https://example-ref.supabase.co/auth/v1/.well-known/jwks.json');
+  } finally {
+    clearSupabaseEnv();
+  }
 });

@@ -8,7 +8,7 @@ Full-stack tournament website and mobile-first organizer admin console built for
 - **`/admin` (`admin/index.html`, `admin/admin.css`, `admin/admin.js`)** — Mobile-first organizer operations console (`Overview`, `Players`, `Sponsors`, `Settings`) with instant search, status filters, 1-tap WhatsApp/Call follow-up, match-day Check-In toggle, live event settings editor, and CSV exports.
 - **`/api/*` + `lib/*`** — Vercel Node.js serverless backend (`10` functions, Hobby-plan safe) supporting both:
   - **Preview Mode (out of the box):** Runs immediately before Supabase credentials are connected so you can test every booking, admin action, CSV export, and live setting end-to-end.
-  - **Live Supabase Mode (automatic on env var setup):** Switches automatically to Supabase Postgres + strict Row Level Security + atomic capacity RPCs + Supabase Auth JWT verification the moment `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are added.
+  - **Live Supabase Mode (automatic on env var setup):** Switches automatically to Supabase Postgres + strict Row Level Security + atomic capacity RPCs + Supabase Auth verification the moment `SUPABASE_URL` and `SUPABASE_SECRET_KEY` (or legacy `SUPABASE_SERVICE_ROLE_KEY`) are added.
 - **`supabase/migrations/001_initial_schema.sql`** — Complete Postgres schema (`event_settings`, `player_bookings`, `sponsor_enquiries`, `admin_activity_log`), indexes, strict default-deny RLS policies, and atomic booking RPCs (`create_player_booking`, `create_sponsor_enquiry`).
 
 ## Local Development & Verification
@@ -28,8 +28,9 @@ Open `http://127.0.0.1:4173` for the public site and `http://127.0.0.1:4173/admi
 2. In Supabase **Authentication → Users**, create your organizer account (email + password).
 3. In Vercel **Project Settings → Environment Variables**, add the variables listed in `.env.example`:
    - `SUPABASE_URL`
-   - `SUPABASE_ANON_KEY`
-   - `SUPABASE_SERVICE_ROLE_KEY`
+   - `SUPABASE_PUBLISHABLE_KEY` *(or legacy `SUPABASE_ANON_KEY`)*
+   - `SUPABASE_SECRET_KEY` *(or legacy `SUPABASE_SERVICE_ROLE_KEY`)*
+   - `SUPABASE_JWKS_URL` *(optional — auto-derived from `SUPABASE_URL`)*
    - `ADMIN_EMAILS` (e.g. `codingwithrazi@gmail.com`)
    - *(Optional)* `RESEND_API_KEY`, `NOTIFICATION_FROM_EMAIL`, `ORGANIZER_ALERT_EMAIL`
 4. Redeploy on Vercel. `/api/health` will report `"mode": "supabase"` and `/admin` will require Supabase Auth sign-in automatically.
