@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 const root = process.cwd();
 const jsFiles = [];
 const allTrackedFiles = [];
+const BINARY_EXTS = new Set(['.mp4', '.webm', '.mov', '.jpg', '.jpeg', '.png', '.webp', '.gif', '.ico', '.woff2', '.woff']);
 
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -53,6 +54,7 @@ const secretPatterns = [
 
 for (const file of allTrackedFiles) {
   if (path.basename(file) === 'check.mjs') continue;
+  if (BINARY_EXTS.has(path.extname(file).toLowerCase())) continue;
   const content = fs.readFileSync(file, 'utf8');
   for (const pat of secretPatterns) {
     if (pat.test(content)) {

@@ -8,6 +8,9 @@ const PUBLIC_FILES = [
   'index.html',
   'styles.css',
   'script.js',
+  'assets/hero-rally.mp4',
+  'assets/hero-rally-poster.jpg',
+  'assets/perk-court-action.jpg',
   'admin/index.html',
   'admin/admin.css',
   'admin/admin.js'

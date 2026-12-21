@@ -255,3 +255,16 @@ test('getBackendConfig supports modern Supabase Publishable/Secret/JWKS keys and
     clearSupabaseEnv();
   }
 });
+
+test('Hero rally video and poster assets serve cleanly with byte-range support', async () => {
+  const posterRes = await fetch(`${baseUrl}/assets/hero-rally-poster.jpg`);
+  assert.equal(posterRes.status, 200);
+  assert.match(posterRes.headers.get('content-type') || '', /image\/jpeg/);
+
+  const rangeRes = await fetch(`${baseUrl}/assets/hero-rally.mp4`, {
+    headers: { Range: 'bytes=0-1023' }
+  });
+  assert.equal(rangeRes.status, 206);
+  assert.match(rangeRes.headers.get('content-type') || '', /video\/mp4/);
+  assert.match(rangeRes.headers.get('content-range') || '', /^bytes 0-1023\/\d+$/);
+});
