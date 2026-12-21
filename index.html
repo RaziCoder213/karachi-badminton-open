@@ -12,16 +12,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/hero-rally-poster.jpg">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="announcement">
-    <span class="live-dot" id="announcement-dot"></span>
+    <span class="live-dot pulse-dot" id="announcement-dot" aria-hidden="true"></span>
     <span id="announcement-text">EDITION 01 DEMAND CHECK · ZERO PAYMENT TODAY · HELP UNLOCK 64 PLAYERS IN KARACHI</span>
     <a href="#register" id="announcement-cta">Add your name <span aria-hidden="true">↗</span></a>
   </div>
 
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <a class="brand" href="#" aria-label="Karachi Badminton Open home">
       <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30 25 7M14 34 31 11M20 36 34 17M7 23l16 12M12 16l17 13M18 9l15 13" /></svg></span>
       <span class="brand-name">KARACHI<span>OPEN</span></span>
@@ -32,68 +33,140 @@
       <a href="#sponsors">For sponsors</a>
       <a href="#faq">FAQs</a>
     </nav>
-    <a class="button button-dark header-cta" href="#register">Join demand list <span>↗</span></a>
+    <a class="button button-dark header-cta" href="#register">Join demand list <span aria-hidden="true">↗</span></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
   </header>
 
   <main>
     <section class="hero" id="about">
-      <div class="hero-bg"></div>
-      <div class="hero-lines"></div>
-      <div class="hero-content">
-        <div class="eyebrow"><span class="eyebrow-line"></span> <span id="hero-eyebrow-text">KARACHI · EDITION 01 · ZERO-RISK DEMAND CHECK</span></div>
-        <h1>THE COURT<br>IS <em>CALLING.</em></h1>
-        <p class="hero-copy">We’re testing demand for a real 5-day indoor badminton tournament in Karachi — skill-grouped brackets, match photography, and local brand booths. Zero payment today: if enough players and sponsors sign up, we lock the court and launch.</p>
-        <div class="hero-actions">
-          <a class="button button-lime" href="#register" id="hero-primary-cta">Count me in to play <span>↗</span></a>
-          <a class="text-link light-link" href="#sponsors" data-open-sponsor="true">Sponsor / Partner interest <span>↗</span></a>
-        </div>
-        <div class="hero-footnote"><span class="scroll-icon">↓</span> NO PAYMENT TODAY · TAKES 30 SECONDS</div>
+      <div class="hero-media" aria-hidden="true">
+        <div class="hero-bg"></div>
+        <video
+          class="hero-video"
+          id="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="assets/hero-rally-poster.jpg"
+        >
+          <source src="assets/hero-rally.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-scrim"></div>
       </div>
-      <div class="hero-side-note">EDITION 01 / DEMAND CHECK</div>
-      <div class="hero-stats">
+      <div class="hero-lines" aria-hidden="true"></div>
+      <svg class="hero-court-svg" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
+        <line class="court-stroke court-stroke-1" x1="880" y1="0" x2="880" y2="720" />
+        <line class="court-stroke court-stroke-2" x1="0" y1="590" x2="1440" y2="590" />
+        <line class="court-stroke court-stroke-3" x1="880" y1="240" x2="1440" y2="240" />
+        <circle class="court-stroke court-stroke-4" cx="1290" cy="140" r="88" />
+      </svg>
+
+      <div class="hero-content">
+        <div class="eyebrow hero-anim" style="--hero-delay: 40ms">
+          <span class="eyebrow-line"></span>
+          <span id="hero-eyebrow-text">KARACHI · EDITION 01 · ZERO-RISK DEMAND CHECK</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-line" style="--hero-delay: 110ms"><span>THE COURT</span></span>
+          <span class="hero-line" style="--hero-delay: 200ms"><span>IS <em>CALLING.</em></span></span>
+        </h1>
+        <p class="hero-copy hero-anim" style="--hero-delay: 300ms">We’re testing demand for a real 5-day indoor badminton tournament in Karachi — skill-grouped brackets, match photography, and local brand booths. Zero payment today: if enough players and sponsors sign up, we lock the court and launch.</p>
+        <div class="hero-actions hero-anim" style="--hero-delay: 380ms">
+          <a class="button button-lime" href="#register" id="hero-primary-cta">Count me in to play <span aria-hidden="true">↗</span></a>
+          <a class="text-link light-link" href="#sponsors" data-open-sponsor="true">Sponsor / Partner interest <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-footnote hero-anim" style="--hero-delay: 450ms"><span class="scroll-icon" aria-hidden="true">↓</span> NO PAYMENT TODAY · TAKES 30 SECONDS</div>
+      </div>
+
+      <div class="hero-side-note" aria-hidden="true">EDITION 01 / DEMAND CHECK</div>
+
+      <div class="hero-stats hero-anim" style="--hero-delay: 420ms">
         <div><strong id="hero-players-stat">0 / 64</strong><span id="hero-slots-label">PLAYERS IN SO FAR</span></div>
         <div><strong id="hero-sponsors-stat">0</strong><span id="hero-sponsors-label">BRANDS INTERESTED</span></div>
         <div><strong id="hero-fee-stat">PKR 0</strong><span id="hero-fee-label">DUE TODAY</span></div>
       </div>
-      <div class="hero-image-caption"><span class="caption-dot"></span> IF KARACHI SHOWS UP, WE BOOK THE COURTS</div>
+
+      <div class="hero-image-caption hero-anim" style="--hero-delay: 240ms">
+        <span class="caption-dot pulse-dot" aria-hidden="true"></span>
+        <span class="caption-text-full">IF KARACHI SHOWS UP, WE BOOK THE COURTS</span>
+        <span class="caption-text-short">LIVE COURT REEL</span>
+        <button type="button" class="reel-toggle" id="reel-toggle" aria-pressed="false" aria-label="Pause background rally video">
+          <span class="reel-toggle-icon" aria-hidden="true">❚❚</span>
+          <span class="reel-toggle-text">PAUSE REEL</span>
+        </button>
+      </div>
     </section>
 
     <section class="ticker" aria-label="Event highlights">
-      <div class="ticker-track">
-        <span>ZERO PAYMENT TODAY</span><b>✳</b>
-        <span>64-PLAYER LAUNCH GOAL</span><b>✳</b>
-        <span>SINGLES &amp; DOUBLES</span><b>✳</b>
-        <span>SKILL-GROUPED FLIGHTS</span><b>✳</b>
-        <span>FOUNDING SPONSORS OPEN</span><b>✳</b>
+      <div class="ticker-marquee">
+        <div class="ticker-track">
+          <span>ZERO PAYMENT TODAY</span><b aria-hidden="true">✳</b>
+          <span>64-PLAYER LAUNCH GOAL</span><b aria-hidden="true">✳</b>
+          <span>SINGLES &amp; DOUBLES</span><b aria-hidden="true">✳</b>
+          <span>SKILL-GROUPED FLIGHTS</span><b aria-hidden="true">✳</b>
+          <span>FOUNDING SPONSORS OPEN</span><b aria-hidden="true">✳</b>
+          <span>KARACHI INDOOR ARENA</span><b aria-hidden="true">✳</b>
+        </div>
+        <div class="ticker-track" aria-hidden="true">
+          <span>ZERO PAYMENT TODAY</span><b>✳</b>
+          <span>64-PLAYER LAUNCH GOAL</span><b>✳</b>
+          <span>SINGLES &amp; DOUBLES</span><b>✳</b>
+          <span>SKILL-GROUPED FLIGHTS</span><b>✳</b>
+          <span>FOUNDING SPONSORS OPEN</span><b>✳</b>
+          <span>KARACHI INDOOR ARENA</span><b>✳</b>
+        </div>
       </div>
     </section>
 
     <section class="intro section-pad" id="demand">
-      <div class="section-kicker">01 / HOW EDITION 01 LAUNCHES</div>
+      <div class="section-kicker" data-reveal>01 / HOW EDITION 01 LAUNCHES</div>
       <div class="intro-grid">
-        <div class="intro-left">
+        <div class="intro-left" data-reveal style="--reveal-delay: 40ms">
           <h2>Built only if<br>Karachi<br><span>shows up.</span></h2>
           <div class="intro-copy">
             <p>Too many local tournaments promise big and run half-empty courts. Before we sign an indoor venue or collect a single rupee, we’re checking real interest from Karachi’s players and local businesses.</p>
             <p>Your 30-second sign-up tells us which Karachi area needs the court most, which formats to schedule, and gives you 48-hour priority access if we green-light Edition 01.</p>
-            <a class="arrow-link" href="#register">Add your name — zero fee today <span>↗</span></a>
+            <a class="arrow-link" href="#register">Add your name — zero fee today <span aria-hidden="true">↗</span></a>
           </div>
         </div>
 
-        <aside class="demand-pulse-card" aria-live="polite">
+        <aside class="demand-pulse-card" id="demand-pulse-card" aria-live="polite" data-reveal style="--reveal-delay: 120ms">
           <div class="pulse-head">
-            <span class="pulse-kicker">LIVE DEMAND PULSE</span>
+            <span class="pulse-kicker">ROAD TO 64 · LIVE DEMAND PULSE</span>
             <span class="pulse-status" id="pulse-status-tag">CHECKING DEMAND</span>
           </div>
 
           <div class="pulse-main-metric">
             <strong id="pulse-player-ratio">0 / 64</strong>
-            <span id="pulse-player-pct">0% toward launch threshold</span>
+            <span id="pulse-player-pct">Be among the first 64 founding players</span>
           </div>
 
-          <div class="pulse-track">
-            <div class="pulse-fill" id="pulse-meter-fill" style="width: 6%"></div>
+          <div class="pulse-meter-block">
+            <div class="pulse-track">
+              <div class="pulse-fill" id="pulse-meter-fill" style="width: 6%"></div>
+            </div>
+            <div class="pulse-milestones" aria-label="Launch milestones">
+              <div class="milestone-item" id="milestone-16" data-target="16">
+                <span class="milestone-dot"></span>
+                <strong>16</strong>
+                <small>Venue Shortlist</small>
+              </div>
+              <div class="milestone-item" id="milestone-32" data-target="32">
+                <span class="milestone-dot"></span>
+                <strong>32</strong>
+                <small>Sponsor Deck Live</small>
+              </div>
+              <div class="milestone-item" id="milestone-64" data-target="64">
+                <span class="milestone-dot"></span>
+                <strong>64</strong>
+                <small>Court &amp; Dates Locked</small>
+              </div>
+            </div>
+            <div class="pulse-next-goal" id="pulse-next-goal">
+              <strong>Next unlock:</strong> 16 players to shortlist top indoor courts in the leading Karachi zone.
+            </div>
           </div>
 
           <div class="pulse-split">
@@ -104,31 +177,41 @@
           </div>
 
           <div class="pulse-areas">
-            <span class="pulse-areas-label">TOP KARACHI AREAS REQUESTING COURTS</span>
+            <div class="pulse-areas-top">
+              <span class="pulse-areas-label">TAP YOUR KARACHI AREA TO VOTE FOR THE VENUE</span>
+              <span class="pulse-areas-hint">Pre-fills form ↗</span>
+            </div>
             <div class="pulse-area-chips" id="pulse-area-chips">
-              <span class="area-chip">First sign-ups pick the venue zone</span>
+              <button type="button" class="area-chip area-chip-btn" data-select-area="DHA">DHA</button>
+              <button type="button" class="area-chip area-chip-btn" data-select-area="Clifton">Clifton</button>
+              <button type="button" class="area-chip area-chip-btn" data-select-area="Gulshan-e-Iqbal">Gulshan-e-Iqbal</button>
+              <button type="button" class="area-chip area-chip-btn" data-select-area="PECHS">PECHS</button>
+              <button type="button" class="area-chip area-chip-btn" data-select-area="North Nazimabad">North Nazimabad</button>
+              <button type="button" class="area-chip area-chip-btn" data-select-area="Bahadurabad">Bahadurabad</button>
+              <button type="button" class="area-chip area-chip-btn" data-select-area="Gulistan-e-Johar">Gulistan-e-Johar</button>
+              <button type="button" class="area-chip area-chip-btn" data-select-area="Karsaz">Karsaz</button>
             </div>
           </div>
 
           <div class="pulse-foot">
-            <span class="live-dot"></span>
+            <span class="live-dot pulse-dot" aria-hidden="true"></span>
             <span id="pulse-foot-note">Zero payment collected until venue &amp; dates lock.</span>
           </div>
         </aside>
       </div>
 
       <div class="roadmap-grid">
-        <div class="roadmap-step">
+        <div class="roadmap-step" data-reveal style="--reveal-delay: 0ms">
           <span class="roadmap-num">01 / NOW</span>
           <h3>Test real demand</h3>
           <p>Players join the free Founding List and sponsors place a non-binding category hold. No fees or deposits collected today.</p>
         </div>
-        <div class="roadmap-step">
+        <div class="roadmap-step" data-reveal style="--reveal-delay: 90ms">
           <span class="roadmap-num">02 / GREEN-LIGHT</span>
           <h3>Lock court &amp; dates</h3>
           <p>Once we hit 64+ players and our founding partner goal, we book an indoor court near the top-voted Karachi neighborhood.</p>
         </div>
-        <div class="roadmap-step">
+        <div class="roadmap-step" data-reveal style="--reveal-delay: 180ms">
           <span class="roadmap-num">03 / COURT DROP</span>
           <h3>48-hour priority entry</h3>
           <p>Everyone on this list gets WhatsApp confirmation first at the locked PKR 1,000 fee before remaining slots open publicly.</p>
@@ -137,88 +220,169 @@
     </section>
 
     <section class="event-strip">
-      <div class="strip-item"><span class="strip-number">01</span><div><strong id="strip-dates">DATES TBC · 5-DAY</strong><small>Evening &amp; weekend-friendly schedule</small></div></div>
-      <div class="strip-item"><span class="strip-number">02</span><div><strong id="strip-players">64 PLAYER GOAL</strong><small>Singles &amp; Doubles brackets</small></div></div>
-      <div class="strip-item"><span class="strip-number">03</span><div><strong id="strip-teams">32 DOUBLES TEAMS</strong><small>Partner matching available</small></div></div>
-      <div class="strip-item"><span class="strip-number">04</span><div><strong id="strip-venue">KARACHI INDOOR</strong><small id="strip-venue-sub">Zone picked from player sign-ups</small></div></div>
+      <div class="strip-item" data-reveal style="--reveal-delay: 0ms"><span class="strip-number">01</span><div><strong id="strip-dates">DATES TBC · 5-DAY</strong><small>Evening &amp; weekend-friendly schedule</small></div></div>
+      <div class="strip-item" data-reveal style="--reveal-delay: 70ms"><span class="strip-number">02</span><div><strong id="strip-players">64 PLAYER GOAL</strong><small>Singles &amp; Doubles brackets</small></div></div>
+      <div class="strip-item" data-reveal style="--reveal-delay: 140ms"><span class="strip-number">03</span><div><strong id="strip-teams">32 DOUBLES TEAMS</strong><small>Partner matching available</small></div></div>
+      <div class="strip-item" data-reveal style="--reveal-delay: 210ms"><span class="strip-number">04</span><div><strong id="strip-venue">KARACHI INDOOR</strong><small id="strip-venue-sub">Zone picked from player sign-ups</small></div></div>
     </section>
 
     <section class="perks section-pad" id="experience">
-      <div class="section-heading">
+      <div class="section-heading" data-reveal>
         <div><div class="section-kicker">02 / FOR PLAYERS</div><h2>Worth showing<br><span>up for.</span></h2></div>
         <p>Whether you play weekly at a DHA club or rally with friends in Gulshan, Edition 01 is planned around fair matches, crisp courtside media, and zero confusion.</p>
       </div>
       <div class="perk-grid">
-        <article class="perk-card perk-featured"><div class="perk-visual photo-one"><span class="visual-label">01 / FAIR BRACKETS</span><span class="visual-symbol">↗</span></div><div class="perk-text"><span class="perk-tag">ON COURT</span><h3>Real draws, proper pacing</h3><p>Structured pool &amp; knockout rounds, umpired finals, and clean WhatsApp match timings so you aren’t waiting around all night.</p></div></article>
-        <article class="perk-card"><div class="perk-visual photo-two"><span class="visual-label">02 / YOUR MOMENT</span><span class="visual-symbol">↗</span></div><div class="perk-text"><span class="perk-tag">MEDIA</span><h3>Courtside photos &amp; reels</h3><p>High-resolution action shots and selected match reels you can actually post — included with your tournament entry.</p></div></article>
-        <article class="perk-card"><div class="perk-visual photo-three"><span class="visual-label">03 / THE EXTRAS</span><span class="visual-symbol">↗</span></div><div class="perk-text"><span class="perk-tag">PARTNERS</span><h3>Local brand perks &amp; drops</h3><p>Courtside refreshments, gear vouchers, racket stringing booths, and partner giveaways funded by Karachi sponsors.</p></div></article>
+        <article class="perk-card perk-featured" data-reveal style="--reveal-delay: 0ms">
+          <div class="perk-visual photo-one"><span class="visual-label">01 / FAIR BRACKETS</span><span class="visual-symbol" aria-hidden="true">↗</span></div>
+          <div class="perk-text"><span class="perk-tag">ON COURT</span><h3>Real draws, proper pacing</h3><p>Structured pool &amp; knockout rounds, umpired finals, and clean WhatsApp match timings so you aren’t waiting around all night.</p></div>
+        </article>
+        <article class="perk-card" data-reveal style="--reveal-delay: 90ms">
+          <div class="perk-visual photo-two"><span class="visual-label">02 / YOUR MOMENT</span><span class="visual-symbol" aria-hidden="true">↗</span></div>
+          <div class="perk-text"><span class="perk-tag">MEDIA</span><h3>Courtside photos &amp; reels</h3><p>High-resolution action shots and selected match reels you can actually post — included with your tournament entry.</p></div>
+        </article>
+        <article class="perk-card" data-reveal style="--reveal-delay: 180ms">
+          <div class="perk-visual photo-three"><span class="visual-label">03 / THE EXTRAS</span><span class="visual-symbol" aria-hidden="true">↗</span></div>
+          <div class="perk-text"><span class="perk-tag">PARTNERS</span><h3>Local brand perks &amp; drops</h3><p>Courtside refreshments, gear vouchers, racket stringing booths, and partner giveaways funded by Karachi sponsors.</p></div>
+        </article>
       </div>
 
-      <div class="flights-strip">
-        <div class="flight-item">
-          <span>FLIGHT A</span>
-          <strong>Beginner / Social</strong>
-          <p>Competitive, welcoming group matches so casual players get real court time instead of an instant first-round exit.</p>
+      <div class="flight-explorer" data-reveal style="--reveal-delay: 80ms">
+        <div class="flight-explorer-head">
+          <div>
+            <span class="section-kicker">INTERACTIVE FLIGHT PICKER</span>
+            <h3>Pick your playing flight &amp; format</h3>
+          </div>
+          <p>Tap your skill level to preview how brackets will run — then lock it into the signup form in 1 tap.</p>
         </div>
-        <div class="flight-item">
-          <span>FLIGHT B</span>
-          <strong>Intermediate Club</strong>
-          <p>Balanced Singles and Doubles pools for regular Karachi court players looking to test their game across neighborhoods.</p>
+
+        <div class="flights-strip" role="group" aria-label="Select skill flight">
+          <button type="button" class="flight-item" data-flight="Beginner" aria-pressed="false">
+            <div class="flight-top"><span>FLIGHT A</span><em class="flight-pill">SOCIAL PACE</em></div>
+            <strong>Beginner / Social</strong>
+            <p>Competitive, welcoming group matches so casual players get real court time instead of an instant first-round exit.</p>
+          </button>
+          <button type="button" class="flight-item active" data-flight="Intermediate" aria-pressed="true">
+            <div class="flight-top"><span>FLIGHT B</span><em class="flight-pill">MOST POPULAR</em></div>
+            <strong>Intermediate Club</strong>
+            <p>Balanced Singles and Doubles pools for regular Karachi court players looking to test their game across neighborhoods.</p>
+          </button>
+          <button type="button" class="flight-item" data-flight="Advanced" aria-pressed="false">
+            <div class="flight-top"><span>FLIGHT C</span><em class="flight-pill">CHAMPIONSHIP</em></div>
+            <strong>Advanced / Open</strong>
+            <p>High-tempo championship draw competing under lights for the Edition 01 title trophy and winner prize pool.</p>
+          </button>
         </div>
-        <div class="flight-item">
-          <span>FLIGHT C</span>
-          <strong>Advanced / Open</strong>
-          <p>High-tempo championship draw competing under lights for the Edition 01 title trophy and winner prize pool.</p>
+
+        <div class="flight-preview" id="flight-preview" aria-live="polite">
+          <div class="flight-preview-specs">
+            <div>
+              <span>BRACKET STRUCTURE</span>
+              <strong id="flight-spec-bracket">4-Player Pools -> Knockout Quarterfinals</strong>
+            </div>
+            <div>
+              <span>COURT PACE &amp; MINIMUM PLAY</span>
+              <strong id="flight-spec-pace">3 Guaranteed Pool Matches · 21-Pt Scoring</strong>
+            </div>
+            <div>
+              <span>CHOOSE FORMAT</span>
+              <div class="flight-format-pills" role="group" aria-label="Preferred match format">
+                <button type="button" class="format-pill active" data-quick-format="Singles" aria-pressed="true">Singles</button>
+                <button type="button" class="format-pill" data-quick-format="Doubles" aria-pressed="false">Doubles</button>
+                <button type="button" class="format-pill" data-quick-format="Either" aria-pressed="false">Either</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="button button-lime flight-cta" id="flight-jump-cta">
+            <span class="flight-cta-label" id="flight-cta-label">Lock Intermediate · Singles Interest</span>
+            <span aria-hidden="true">↗</span>
+          </button>
         </div>
       </div>
 
-      <div class="prize-banner"><div><span class="section-kicker">PROPOSED WINNER PRIZE POOL</span><strong id="prize-amount">PKR 15,000</strong><small>Target prize · est. entry <span id="prize-entry-fee">PKR 1,000</span> (pay only if Edition 01 launches)</small></div><div class="prize-badge">ZERO<br>FEE<br>TODAY</div></div>
+      <div class="prize-banner" data-reveal><div><span class="section-kicker">PROPOSED WINNER PRIZE POOL</span><strong id="prize-amount">PKR 15,000</strong><small>Target prize · est. entry <span id="prize-entry-fee">PKR 1,000</span> (pay only if Edition 01 launches)</small></div><div class="prize-badge">ZERO<br>FEE<br>TODAY</div></div>
     </section>
 
     <section class="sponsor-section section-pad" id="sponsors">
-      <div class="sponsor-top">
+      <div class="sponsor-top" data-reveal>
         <div><div class="section-kicker">03 / FOR SPONSORS &amp; LOCAL BRANDS</div><h2>Put your brand<br><span>where Karachi plays.</span></h2></div>
         <div class="sponsor-intro">
           <p>Zero payment until player demand crosses our 64-player launch threshold. Register non-binding interest today to hold your brand category and get first look at verified Karachi player numbers.</p>
-          <a class="text-link" href="#register" data-open-sponsor="true">Reserve non-binding partner interest <span>↘</span></a>
+          <a class="text-link" href="#register" data-open-sponsor="true">Reserve non-binding partner interest <span aria-hidden="true">↘</span></a>
         </div>
       </div>
       <div class="sponsor-benefits">
-        <div><span>01 / AUDIENCE</span><strong>64+ players &amp; 150–250 spectators</strong><small>Active 18–44 urban Karachi crowd across DHA, Clifton, Gulshan, PECHS &amp; North Nazimabad</small></div>
-        <div><span>02 / ON-GROUND</span><strong>5 days of courtside presence</strong><small>Banner placements, sampling booths, hydration stations, voucher drops &amp; trophy handoff</small></div>
-        <div><span>03 / DIGITAL REACH</span><strong>Reels, portraits &amp; club shares</strong><small>Partner logo overlays on match highlights &amp; tags shared across Karachi badminton groups</small></div>
+        <div data-reveal style="--reveal-delay: 0ms"><span>01 / AUDIENCE</span><strong>64+ players &amp; 150–250 spectators</strong><small>Active 18–44 urban Karachi crowd across DHA, Clifton, Gulshan, PECHS &amp; North Nazimabad</small></div>
+        <div data-reveal style="--reveal-delay: 80ms"><span>02 / ON-GROUND</span><strong>5 days of courtside presence</strong><small>Banner placements, sampling booths, hydration stations, voucher drops &amp; trophy handoff</small></div>
+        <div data-reveal style="--reveal-delay: 160ms"><span>03 / DIGITAL REACH</span><strong>Reels, portraits &amp; club shares</strong><small>Partner logo overlays on match highlights &amp; tags shared across Karachi badminton groups</small></div>
       </div>
 
-      <div class="sponsor-fit-bar">
+      <div class="sponsor-fit-bar" data-reveal>
         <span class="fit-label">STRONG FIT FOR</span>
         <span class="fit-list">Sports &amp; Racket Shops · Cafes &amp; Beverage Brands · Gyms &amp; Physio Clinics · Sportswear &amp; Footwear · Local E-Commerce &amp; Tech</span>
       </div>
 
-      <div class="tier-heading"><div><span class="section-kicker">FOUNDING PARTNER TIERS · ZERO COMMITMENT TODAY</span><h3>Clear exposure. Local pricing.</h3></div><p>Hold a tier now with zero upfront payment. Confirm only after we share our verified player list and venue dates.</p></div>
-      <div class="tier-grid">
-        <article class="tier-card tier-title"><div class="tier-topline"><span>01 / EXCLUSIVE</span><span class="tier-star" data-tier-slots="Title Partner">1 SLOT OPEN</span></div><h4>Title Partner</h4><div class="tier-price">PKR 25,000</div><p>Own the first edition with category exclusivity and headline billing.</p><ul><li>“Karachi Open presented by [Brand]”</li><li>Primary court-side banner &amp; backdrop</li><li>Dedicated Instagram/reel spotlight</li><li>On-ground booth &amp; sampling table</li><li>Finals trophy presentation &amp; demand report</li></ul><a href="#register" class="tier-link" data-tier="Title Partner">Hold Title interest <span>↗</span></a></article>
-        <article class="tier-card"><div class="tier-topline"><span>02 / FEATURED</span><span data-tier-slots="Gold Partner">4 OF 4 OPEN</span></div><h4>Gold Partner</h4><div class="tier-price">PKR 10,000</div><p>High-visibility branding across all five tournament days and reels.</p><ul><li>Featured court banner placement</li><li>Tagged mentions in match highlights</li><li>Player kit voucher or product drop</li><li>Event-day brand display corner</li></ul><a href="#register" class="tier-link" data-tier="Gold Partner">Hold Gold interest <span>↗</span></a></article>
-        <article class="tier-card"><div class="tier-topline"><span>03 / COMMUNITY</span><span data-tier-slots="Community Partner">10 OF 10 OPEN</span></div><h4>Community Partner</h4><div class="tier-price">PKR 5,000</div><p>Back local Karachi sport and put your offer in every player’s hands.</p><ul><li>Logo on official partner wall</li><li>Social media partner group feature</li><li>Discount voucher or giveaway inclusion</li><li>Post-event photo pack mention</li></ul><a href="#register" class="tier-link" data-tier="Community Partner">Hold Community interest <span>↗</span></a></article>
-        <article class="tier-card"><div class="tier-topline"><span>04 / SUPPORTING</span><span data-tier-slots="Supporting Partner">10 OF 10 OPEN</span></div><h4>Supporting Partner</h4><div class="tier-price">PKR 2,500</div><p>An easy way for neighborhood businesses to join Edition 01.</p><ul><li>Brand name on official supporter wall</li><li>Group thank-you post &amp; story tag</li><li>Digital Founding Supporter badge</li></ul><a href="#register" class="tier-link" data-tier="Supporting Partner">Hold Supporting interest <span>↗</span></a></article>
+      <div class="sponsor-simulator" data-reveal>
+        <div class="sim-top">
+          <div>
+            <span class="pulse-kicker">INTERACTIVE EXPOSURE PREVIEW</span>
+            <h3>See what your brand gets on match day</h3>
+          </div>
+          <div class="sim-tabs" role="tablist" aria-label="Preview sponsor exposure tiers">
+            <button type="button" class="sim-tab active" role="tab" aria-selected="true" data-sim-tier="Title Partner">Title · 25k</button>
+            <button type="button" class="sim-tab" role="tab" aria-selected="false" data-sim-tier="Gold Partner">Gold · 10k</button>
+            <button type="button" class="sim-tab" role="tab" aria-selected="false" data-sim-tier="Community Partner">Community · 5k</button>
+            <button type="button" class="sim-tab" role="tab" aria-selected="false" data-sim-tier="Supporting Partner">Supporting · 2.5k</button>
+            <button type="button" class="sim-tab" role="tab" aria-selected="false" data-sim-tier="Product / service contribution">In-Kind</button>
+          </div>
+        </div>
+
+        <div class="sim-body" id="sponsor-sim-body" aria-live="polite">
+          <div class="sim-lead">
+            <span class="sim-tier-badge" id="sim-tier-badge">EXCLUSIVE CATEGORY RIGHTS · 1 SLOT</span>
+            <h4 id="sim-tier-title">Title Partner — PKR 25,000</h4>
+            <p id="sim-tier-desc">Headline naming rights (“Karachi Open presented by Your Brand”) with center-court dominance across all 5 evenings and finals trophy handoff.</p>
+          </div>
+          <div class="sim-metrics">
+            <div><span>COURTSIDE FOOTPRINT</span><strong id="sim-footprint">Primary Backdrop + Booth + Sampling Table</strong></div>
+            <div><span>DIGITAL &amp; REELS</span><strong id="sim-digital">Dedicated Reel Spotlight + Watermark on Highlights</strong></div>
+            <div><span>TARGET AUDIENCE REACH</span><strong id="sim-reach">64+ Players · 150–250 Spectators · Club Shares</strong></div>
+            <div><span>UPFRONT RISK</span><strong id="sim-risk">PKR 0 Today · Pay Only After Demand Locks</strong></div>
+          </div>
+          <div class="sim-foot">
+            <span class="sim-foot-note" id="sim-foot-note">Includes verified post-demand Karachi player breakdown before you confirm.</span>
+            <button type="button" class="button button-lime sim-cta" id="sim-hold-cta">
+              <span id="sim-cta-label">Hold Title Partner Interest (PKR 0 Today)</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
       </div>
-      <div class="in-kind-note"><span class="note-icon">＋</span><div><strong>Want to sponsor with products, gear, or services instead of cash?</strong><p>We welcome feather/nylon shuttlecocks, chilled drinks, player kits, discount vouchers, photography, physio recovery stations, or indoor court support.</p></div><a href="#register" data-tier="Product / service contribution">Offer in-kind support <span>↗</span></a></div>
+
+      <div class="tier-heading" data-reveal><div><span class="section-kicker">FOUNDING PARTNER TIERS · ZERO COMMITMENT TODAY</span><h3>Clear exposure. Local pricing.</h3></div><p>Hold a tier now with zero upfront payment. Confirm only after we share our verified player list and venue dates.</p></div>
+      <div class="tier-grid">
+        <article class="tier-card tier-title" data-reveal style="--reveal-delay: 0ms" data-tier-card="Title Partner"><div class="tier-topline"><span>01 / EXCLUSIVE</span><span class="tier-star" data-tier-slots="Title Partner">1 SLOT OPEN</span></div><h4>Title Partner</h4><div class="tier-price">PKR 25,000</div><p>Own the first edition with category exclusivity and headline billing.</p><ul><li>“Karachi Open presented by [Brand]”</li><li>Primary court-side banner &amp; backdrop</li><li>Dedicated Instagram/reel spotlight</li><li>On-ground booth &amp; sampling table</li><li>Finals trophy presentation &amp; demand report</li></ul><a href="#register" class="tier-link" data-tier="Title Partner">Hold Title interest <span aria-hidden="true">↗</span></a></article>
+        <article class="tier-card" data-reveal style="--reveal-delay: 70ms" data-tier-card="Gold Partner"><div class="tier-topline"><span>02 / FEATURED</span><span data-tier-slots="Gold Partner">4 OF 4 OPEN</span></div><h4>Gold Partner</h4><div class="tier-price">PKR 10,000</div><p>High-visibility branding across all five tournament days and reels.</p><ul><li>Featured court banner placement</li><li>Tagged mentions in match highlights</li><li>Player kit voucher or product drop</li><li>Event-day brand display corner</li></ul><a href="#register" class="tier-link" data-tier="Gold Partner">Hold Gold interest <span aria-hidden="true">↗</span></a></article>
+        <article class="tier-card" data-reveal style="--reveal-delay: 140ms" data-tier-card="Community Partner"><div class="tier-topline"><span>03 / COMMUNITY</span><span data-tier-slots="Community Partner">10 OF 10 OPEN</span></div><h4>Community Partner</h4><div class="tier-price">PKR 5,000</div><p>Back local Karachi sport and put your offer in every player’s hands.</p><ul><li>Logo on official partner wall</li><li>Social media partner group feature</li><li>Discount voucher or giveaway inclusion</li><li>Post-event photo pack mention</li></ul><a href="#register" class="tier-link" data-tier="Community Partner">Hold Community interest <span aria-hidden="true">↗</span></a></article>
+        <article class="tier-card" data-reveal style="--reveal-delay: 210ms" data-tier-card="Supporting Partner"><div class="tier-topline"><span>04 / SUPPORTING</span><span data-tier-slots="Supporting Partner">10 OF 10 OPEN</span></div><h4>Supporting Partner</h4><div class="tier-price">PKR 2,500</div><p>An easy way for neighborhood businesses to join Edition 01.</p><ul><li>Brand name on official supporter wall</li><li>Group thank-you post &amp; story tag</li><li>Digital Founding Supporter badge</li></ul><a href="#register" class="tier-link" data-tier="Supporting Partner">Hold Supporting interest <span aria-hidden="true">↗</span></a></article>
+      </div>
+      <div class="in-kind-note" data-reveal><span class="note-icon" aria-hidden="true">＋</span><div><strong>Want to sponsor with products, gear, or services instead of cash?</strong><p>We welcome feather/nylon shuttlecocks, chilled drinks, player kits, discount vouchers, photography, physio recovery stations, or indoor court support.</p></div><a href="#register" data-tier="Product / service contribution">Offer in-kind support <span aria-hidden="true">↗</span></a></div>
     </section>
 
     <section class="register-section section-pad" id="register">
-      <div class="section-kicker">04 / SIGNAL YOUR INTEREST</div>
-      <div class="register-heading">
+      <div class="section-kicker" data-reveal>04 / SIGNAL YOUR INTEREST</div>
+      <div class="register-heading" data-reveal style="--reveal-delay: 50ms">
         <h2>Help decide if<br><span>Edition 01 launches.</span></h2>
-        <p id="register-mode-copy">This is a free demand check — zero payment today. Add your name in 30 seconds to get a unique KBO reference code and 48-hour priority access once Karachi hits target.</p>
+        <p id="register-mode-copy">This is a free demand check — zero payment today. Add your name in 30 seconds to get a unique KBO Founding Player Pass and 48-hour priority access once Karachi hits target.</p>
       </div>
       <div class="form-tabs" role="tablist" aria-label="Choose how to get involved">
-        <button class="form-tab active" type="button" role="tab" aria-selected="true" data-panel="player-panel">I want to play <span>↗</span></button>
-        <button class="form-tab" type="button" role="tab" aria-selected="false" data-panel="sponsor-panel">I want to sponsor <span>↗</span></button>
+        <button class="form-tab active" type="button" role="tab" aria-selected="true" data-panel="player-panel">I want to play <span aria-hidden="true">↗</span></button>
+        <button class="form-tab" type="button" role="tab" aria-selected="false" data-panel="sponsor-panel">I want to sponsor <span aria-hidden="true">↗</span></button>
       </div>
       <div class="form-layout">
         <div class="form-side">
           <div class="form-side-number">KBO<br>001</div>
           <h3>Zero payment.<br>Real numbers.<br>Real tournament.</h3>
-          <p id="form-side-desc">Every entry counts directly toward unlocking Edition 01 and choosing the most convenient Karachi venue zone. You’ll also get a quick WhatsApp share link to invite your club.</p>
+          <p id="form-side-desc">Every entry counts directly toward unlocking Edition 01 and choosing the most convenient Karachi venue zone. You’ll also get a Founding Player Pass to share with your club.</p>
           <div class="capacity-widget" id="capacity-widget" aria-live="polite">
             <div class="capacity-row">
               <span class="capacity-label" id="capacity-label">LAUNCH DEMAND GOAL</span>
@@ -230,7 +394,7 @@
           <div class="guarantee-note" id="zero-risk-note">
             <strong>Zero-Risk Guarantee:</strong> No money is collected today. If we don’t hit our player &amp; partner threshold, nothing is charged.
           </div>
-          <div class="form-side-foot"><span class="live-dot"></span> <span id="registration-status-pill">DEMAND CHECK OPEN</span></div>
+          <div class="form-side-foot"><span class="live-dot pulse-dot" aria-hidden="true"></span> <span id="registration-status-pill">DEMAND CHECK OPEN</span></div>
         </div>
         <div class="form-main">
           <form id="player-form" class="interest-form active" novalidate>
@@ -257,7 +421,7 @@
                 </select>
               </label>
               <label>Area in Karachi <span class="optional">(helps us pick the venue)</span>
-                <input name="area" list="karachi-areas-list" required placeholder="e.g. DHA, Gulshan-e-Iqbal, PECHS">
+                <input name="area" id="player-area-input" list="karachi-areas-list" required placeholder="e.g. DHA, Gulshan-e-Iqbal, PECHS">
                 <datalist id="karachi-areas-list">
                   <option value="DHA"></option>
                   <option value="Clifton"></option>
@@ -288,7 +452,7 @@
             </fieldset>
             <div class="field-row">
               <label>Playing level <span class="optional">(for fair brackets)</span>
-                <select name="level" required>
+                <select name="level" id="player-level-select" required>
                   <option value="">Choose level</option>
                   <option>Beginner</option>
                   <option>Intermediate</option>
@@ -336,8 +500,8 @@
               <span id="fee-checkbox-label">Count me in if Edition 01 launches at an estimated entry fee of PKR 1,000 (zero payment due today).</span>
             </label>
 
-            <button class="button button-lime form-submit" id="player-submit-btn" type="submit">Add my name to Founding List <span>↗</span></button>
-            <p class="form-legal" id="player-form-legal">Free demand check — no payment today. You’ll get an instant KBO code and a 1-tap WhatsApp invite for your badminton group.</p>
+            <button class="button button-lime form-submit" id="player-submit-btn" type="submit">Claim Founding Player Pass <span aria-hidden="true">↗</span></button>
+            <p class="form-legal" id="player-form-legal">Free demand check — no payment today. You’ll get an instant KBO Founding Player Pass and a 1-tap WhatsApp invite for your badminton group.</p>
             <div class="form-message" id="player-form-message" role="status" aria-live="polite"></div>
           </form>
 
@@ -381,7 +545,7 @@
               </select>
             </label>
             <label>What would you like to contribute or ask? <span class="optional">(optional)</span><textarea name="contribution" rows="3" placeholder="Cash package, shuttlecocks, drinks, vouchers, booth setup, target audience questions..."></textarea></label>
-            <button class="button button-lime form-submit" id="sponsor-submit-btn" type="submit">Register non-binding sponsor interest <span>↗</span></button>
+            <button class="button button-lime form-submit" id="sponsor-submit-btn" type="submit">Register non-binding sponsor interest <span aria-hidden="true">↗</span></button>
             <p class="form-legal">Non-binding enquiry only. No invoice or sponsorship commitment until player demand crosses launch threshold and you approve final dates.</p>
             <div class="form-message" id="sponsor-form-message" role="status" aria-live="polite"></div>
           </form>
@@ -390,27 +554,31 @@
     </section>
 
     <section class="faq-section section-pad" id="faq">
-      <div><div class="section-kicker">05 / HONEST ANSWERS</div><h2>Questions,<br><span>answered.</span></h2></div>
+      <div data-reveal><div class="section-kicker">05 / HONEST ANSWERS</div><h2>Questions,<br><span>answered.</span></h2></div>
       <div class="faq-list">
-        <details open><summary>Is Edition 01 confirmed yet, or is this a demand check?<span>＋</span></summary><p>Right now we’re running an open demand check across Karachi. Once we reach 64+ interested players and founding brand support, we lock an indoor court, confirm dates, and message everyone on the Founding List 48 hours before public slots open.</p></details>
-        <details><summary>Do players or sponsors pay anything today?<span>＋</span></summary><p>No — zero payment today. Players only pay the estimated PKR 1,000 entry fee after venue and dates are locked. Sponsors only commit after seeing verified player sign-up numbers and approving final dates.</p></details>
-        <details><summary>Where in Karachi will matches be played?<span>＋</span></summary><p>We’re using the neighborhood breakdown from player sign-ups to pick an accessible, well-lit indoor court closest to where most players live (such as DHA/Clifton, Gulshan/PECHS, or North Nazimabad), with evening and weekend-friendly match slots.</p></details>
-        <details><summary>Can beginners join, or is this only for pro club players?<span>＋</span></summary><p>All levels are welcome. We collect your playing level (Beginner, Intermediate, or Advanced) upfront so we can build fair skill flights and competitive brackets rather than lopsided first-round knockouts.</p></details>
-        <details><summary>Can my business sponsor with products or vouchers instead of cash?<span>＋</span></summary><p>Yes. Shuttlecocks, rackets, chilled drinks, player kits, discount vouchers, photography, and court support are all welcome. Select “Product / service contribution” in the sponsor form.</p></details>
-        <details><summary>How can I help make sure Karachi Open actually launches?<span>＋</span></summary><p>Add your name above and tap the WhatsApp share button on your confirmation card to drop the link in your badminton club or doubles group — hitting 64 players fast is what unlocks the venue.</p></details>
+        <details open data-reveal style="--reveal-delay: 0ms"><summary>Is Edition 01 confirmed yet, or is this a demand check?<span aria-hidden="true">＋</span></summary><p>Right now we’re running an open demand check across Karachi. Once we reach 64+ interested players and founding brand support, we lock an indoor court, confirm dates, and message everyone on the Founding List 48 hours before public slots open.</p></details>
+        <details data-reveal style="--reveal-delay: 50ms"><summary>Do players or sponsors pay anything today?<span aria-hidden="true">＋</span></summary><p>No — zero payment today. Players only pay the estimated PKR 1,000 entry fee after venue and dates are locked. Sponsors only commit after seeing verified player sign-up numbers and approving final dates.</p></details>
+        <details data-reveal style="--reveal-delay: 100ms"><summary>Where in Karachi will matches be played?<span aria-hidden="true">＋</span></summary><p>We’re using the neighborhood breakdown from player sign-ups to pick an accessible, well-lit indoor court closest to where most players live (such as DHA/Clifton, Gulshan/PECHS, or North Nazimabad), with evening and weekend-friendly match slots.</p></details>
+        <details data-reveal style="--reveal-delay: 150ms"><summary>Can beginners join, or is this only for pro club players?<span aria-hidden="true">＋</span></summary><p>All levels are welcome. We collect your playing level (Beginner, Intermediate, or Advanced) upfront so we can build fair skill flights and competitive brackets rather than lopsided first-round knockouts.</p></details>
+        <details data-reveal style="--reveal-delay: 200ms"><summary>Can my business sponsor with products or vouchers instead of cash?<span aria-hidden="true">＋</span></summary><p>Yes. Shuttlecocks, rackets, chilled drinks, player kits, discount vouchers, photography, and court support are all welcome. Select “Product / service contribution” in the sponsor form.</p></details>
+        <details data-reveal style="--reveal-delay: 250ms"><summary>How can I help make sure Karachi Open actually launches?<span aria-hidden="true">＋</span></summary><p>Add your name above and tap the WhatsApp share button on your Founding Player Pass to drop the link in your badminton club or doubles group — hitting 64 players fast is what unlocks the venue.</p></details>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <a class="brand footer-brand" href="#"><span class="brand-mark"><svg viewBox="0 0 40 40"><path d="M8 30 25 7M14 34 31 11M20 36 34 17M7 23l16 12M12 16l17 13M18 9l15 13" /></svg></span><span class="brand-name">KARACHI<span>OPEN</span></span></a>
+    <a class="brand footer-brand" href="#"><span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30 25 7M14 34 31 11M20 36 34 17M7 23l16 12M12 16l17 13M18 9l15 13" /></svg></span><span class="brand-name">KARACHI<span>OPEN</span></span></a>
     <p>Built around the game. Powered by Karachi’s badminton community.</p>
     <div class="footer-contact">
       <a id="footer-phone-link" href="tel:03161412633">Phone / WhatsApp: 03161412633</a>
       <a id="footer-email-link" href="mailto:codingwithrazi@gmail.com">Email: codingwithrazi@gmail.com</a>
       <a class="footer-admin-link" href="/admin">Organizer Admin Panel ↗</a>
     </div>
-    <div class="footer-bottom"><span>© <span id="year"></span> KARACHI OPEN. ALL RIGHTS RESERVED.</span><a href="#about">BACK TO TOP ↑</a><span>EDITION 01 DEMAND VALIDATION</span></div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> KARACHI OPEN. ALL RIGHTS RESERVED.</span>
+      <a href="#about">BACK TO TOP ↑</a>
+      <span class="footer-credit">Rally clip: Badminton klub Ljubljana (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>) via Wikimedia Commons</span>
+    </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
