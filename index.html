@@ -7,7 +7,7 @@
   <meta name="description" content="Karachi Badminton Open (Edition 01) — zero-payment player & sponsor demand check. Add your name to help unlock a 5-day indoor badminton tournament in Karachi." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Karachi Badminton Open — Edition 01 Demand Check" />
-  <meta property="og:description" content="Zero payment today. Help unlock 64+ players and founding sponsors for a 5-day skill-grouped indoor badminton tournament in Karachi." />
+  <meta property="og:description" content="Zero payment today. Help unlock 32 players (16 doubles teams) and founding sponsors for a 5-day skill-grouped indoor badminton tournament in Karachi." />
   <title>Karachi Badminton Open — Play. Compete. Connect.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
 <body>
   <div class="announcement">
     <span class="live-dot pulse-dot" id="announcement-dot" aria-hidden="true"></span>
-    <span id="announcement-text">EDITION 01 DEMAND CHECK · ZERO PAYMENT TODAY · HELP UNLOCK 64 PLAYERS IN KARACHI</span>
+    <span id="announcement-text">EDITION 01 DEMAND CHECK · ZERO PAYMENT TODAY · HELP UNLOCK 32 PLAYERS IN KARACHI</span>
     <a href="#register" id="announcement-cta">Add your name <span aria-hidden="true">↗</span></a>
   </div>
 
@@ -83,7 +83,7 @@
       <div class="hero-side-note" aria-hidden="true">EDITION 01 / DEMAND CHECK</div>
 
       <div class="hero-stats hero-anim" style="--hero-delay: 420ms">
-        <div><strong id="hero-players-stat">0 / 64</strong><span id="hero-slots-label">PLAYERS IN SO FAR</span></div>
+        <div><strong id="hero-players-stat">0 / 32</strong><span id="hero-slots-label">PLAYERS IN SO FAR</span></div>
         <div><strong id="hero-sponsors-stat">0</strong><span id="hero-sponsors-label">BRANDS INTERESTED</span></div>
         <div><strong id="hero-fee-stat">PKR 0</strong><span id="hero-fee-label">DUE TODAY</span></div>
       </div>
@@ -103,7 +103,7 @@
       <div class="ticker-marquee">
         <div class="ticker-track">
           <span>ZERO PAYMENT TODAY</span><b aria-hidden="true">✳</b>
-          <span>64-PLAYER LAUNCH GOAL</span><b aria-hidden="true">✳</b>
+          <span data-ticker-goal>32-PLAYER LAUNCH GOAL</span><b aria-hidden="true">✳</b>
           <span>SINGLES &amp; DOUBLES</span><b aria-hidden="true">✳</b>
           <span>SKILL-GROUPED FLIGHTS</span><b aria-hidden="true">✳</b>
           <span>FOUNDING SPONSORS OPEN</span><b aria-hidden="true">✳</b>
@@ -111,7 +111,7 @@
         </div>
         <div class="ticker-track" aria-hidden="true">
           <span>ZERO PAYMENT TODAY</span><b>✳</b>
-          <span>64-PLAYER LAUNCH GOAL</span><b>✳</b>
+          <span data-ticker-goal>32-PLAYER LAUNCH GOAL</span><b>✳</b>
           <span>SINGLES &amp; DOUBLES</span><b>✳</b>
           <span>SKILL-GROUPED FLIGHTS</span><b>✳</b>
           <span>FOUNDING SPONSORS OPEN</span><b>✳</b>
@@ -134,13 +134,13 @@
 
         <aside class="demand-pulse-card" id="demand-pulse-card" aria-live="polite" data-reveal style="--reveal-delay: 120ms">
           <div class="pulse-head">
-            <span class="pulse-kicker">ROAD TO 64 · LIVE DEMAND PULSE</span>
+            <span class="pulse-kicker" id="pulse-kicker">ROAD TO 32 · LIVE DEMAND PULSE</span>
             <span class="pulse-status" id="pulse-status-tag">CHECKING DEMAND</span>
           </div>
 
           <div class="pulse-main-metric">
-            <strong id="pulse-player-ratio">0 / 64</strong>
-            <span id="pulse-player-pct">Be among the first 64 founding players</span>
+            <strong id="pulse-player-ratio">0 / 32</strong>
+            <span id="pulse-player-pct">Be among the first 32 founding players</span>
           </div>
 
           <div class="pulse-meter-block">
@@ -148,24 +148,24 @@
               <div class="pulse-fill" id="pulse-meter-fill" style="width: 6%"></div>
             </div>
             <div class="pulse-milestones" aria-label="Launch milestones">
-              <div class="milestone-item" id="milestone-16" data-target="16">
+              <div class="milestone-item" id="milestone-tier-1" data-target="8">
                 <span class="milestone-dot"></span>
-                <strong>16</strong>
+                <strong>8</strong>
                 <small>Venue Shortlist</small>
               </div>
-              <div class="milestone-item" id="milestone-32" data-target="32">
+              <div class="milestone-item" id="milestone-tier-2" data-target="16">
                 <span class="milestone-dot"></span>
-                <strong>32</strong>
+                <strong>16</strong>
                 <small>Sponsor Deck Live</small>
               </div>
-              <div class="milestone-item" id="milestone-64" data-target="64">
+              <div class="milestone-item" id="milestone-tier-3" data-target="32">
                 <span class="milestone-dot"></span>
-                <strong>64</strong>
+                <strong>32</strong>
                 <small>Court &amp; Dates Locked</small>
               </div>
             </div>
             <div class="pulse-next-goal" id="pulse-next-goal">
-              <strong>Next unlock:</strong> 16 players to shortlist top indoor courts in the leading Karachi zone.
+              <strong>Next unlock:</strong> 8 players to shortlist top indoor courts in the leading Karachi zone.
             </div>
           </div>
 
@@ -209,7 +209,7 @@
         <div class="roadmap-step" data-reveal style="--reveal-delay: 90ms">
           <span class="roadmap-num">02 / GREEN-LIGHT</span>
           <h3>Lock court &amp; dates</h3>
-          <p>Once we hit 64+ players and our founding partner goal, we book an indoor court near the top-voted Karachi neighborhood.</p>
+          <p>Once we hit <span data-target-players>32</span>+ players and our founding partner goal, we book an indoor court near the top-voted Karachi neighborhood.</p>
         </div>
         <div class="roadmap-step" data-reveal style="--reveal-delay: 180ms">
           <span class="roadmap-num">03 / COURT DROP</span>
@@ -221,8 +221,8 @@
 
     <section class="event-strip">
       <div class="strip-item" data-reveal style="--reveal-delay: 0ms"><span class="strip-number">01</span><div><strong id="strip-dates">DATES TBC · 5-DAY</strong><small>Evening &amp; weekend-friendly schedule</small></div></div>
-      <div class="strip-item" data-reveal style="--reveal-delay: 70ms"><span class="strip-number">02</span><div><strong id="strip-players">64 PLAYER GOAL</strong><small>Singles &amp; Doubles brackets</small></div></div>
-      <div class="strip-item" data-reveal style="--reveal-delay: 140ms"><span class="strip-number">03</span><div><strong id="strip-teams">32 DOUBLES TEAMS</strong><small>Partner matching available</small></div></div>
+      <div class="strip-item" data-reveal style="--reveal-delay: 70ms"><span class="strip-number">02</span><div><strong id="strip-players">32 PLAYER GOAL</strong><small>Singles &amp; Doubles brackets</small></div></div>
+      <div class="strip-item" data-reveal style="--reveal-delay: 140ms"><span class="strip-number">03</span><div><strong id="strip-teams">16 DOUBLES TEAMS</strong><small>Partner matching available</small></div></div>
       <div class="strip-item" data-reveal style="--reveal-delay: 210ms"><span class="strip-number">04</span><div><strong id="strip-venue">KARACHI INDOOR</strong><small id="strip-venue-sub">Zone picked from player sign-ups</small></div></div>
     </section>
 
@@ -306,12 +306,12 @@
       <div class="sponsor-top" data-reveal>
         <div><div class="section-kicker">03 / FOR SPONSORS &amp; LOCAL BRANDS</div><h2>Put your brand<br><span>where Karachi plays.</span></h2></div>
         <div class="sponsor-intro">
-          <p>Zero payment until player demand crosses our 64-player launch threshold. Register non-binding interest today to hold your brand category and get first look at verified Karachi player numbers.</p>
+          <p>Zero payment until player demand crosses our <span data-target-players>32</span>-player launch threshold. Register non-binding interest today to hold your brand category and get first look at verified Karachi player numbers.</p>
           <a class="text-link" href="#register" data-open-sponsor="true">Reserve non-binding partner interest <span aria-hidden="true">↘</span></a>
         </div>
       </div>
       <div class="sponsor-benefits">
-        <div data-reveal style="--reveal-delay: 0ms"><span>01 / AUDIENCE</span><strong>64+ players &amp; 150–250 spectators</strong><small>Active 18–44 urban Karachi crowd across DHA, Clifton, Gulshan, PECHS &amp; North Nazimabad</small></div>
+        <div data-reveal style="--reveal-delay: 0ms"><span>01 / AUDIENCE</span><strong id="sponsor-audience-stat">32+ players &amp; 80–150 spectators</strong><small>Active 18–44 urban Karachi crowd across DHA, Clifton, Gulshan, PECHS &amp; North Nazimabad</small></div>
         <div data-reveal style="--reveal-delay: 80ms"><span>02 / ON-GROUND</span><strong>5 days of courtside presence</strong><small>Banner placements, sampling booths, hydration stations, voucher drops &amp; trophy handoff</small></div>
         <div data-reveal style="--reveal-delay: 160ms"><span>03 / DIGITAL REACH</span><strong>Reels, portraits &amp; club shares</strong><small>Partner logo overlays on match highlights &amp; tags shared across Karachi badminton groups</small></div>
       </div>
@@ -345,7 +345,7 @@
           <div class="sim-metrics">
             <div><span>COURTSIDE FOOTPRINT</span><strong id="sim-footprint">Primary Backdrop + Booth + Sampling Table</strong></div>
             <div><span>DIGITAL &amp; REELS</span><strong id="sim-digital">Dedicated Reel Spotlight + Watermark on Highlights</strong></div>
-            <div><span>TARGET AUDIENCE REACH</span><strong id="sim-reach">64+ Players · 150–250 Spectators · Club Shares</strong></div>
+            <div><span>TARGET AUDIENCE REACH</span><strong id="sim-reach">32+ Players · 80–150 Spectators · Club Shares</strong></div>
             <div><span>UPFRONT RISK</span><strong id="sim-risk">PKR 0 Today · Pay Only After Demand Locks</strong></div>
           </div>
           <div class="sim-foot">
@@ -556,12 +556,12 @@
     <section class="faq-section section-pad" id="faq">
       <div data-reveal><div class="section-kicker">05 / HONEST ANSWERS</div><h2>Questions,<br><span>answered.</span></h2></div>
       <div class="faq-list">
-        <details open data-reveal style="--reveal-delay: 0ms"><summary>Is Edition 01 confirmed yet, or is this a demand check?<span aria-hidden="true">＋</span></summary><p>Right now we’re running an open demand check across Karachi. Once we reach 64+ interested players and founding brand support, we lock an indoor court, confirm dates, and message everyone on the Founding List 48 hours before public slots open.</p></details>
+        <details open data-reveal style="--reveal-delay: 0ms"><summary>Is Edition 01 confirmed yet, or is this a demand check?<span aria-hidden="true">＋</span></summary><p>Right now we’re running an open demand check across Karachi. Once we reach <span data-target-players>32</span>+ interested players and founding brand support, we lock an indoor court, confirm dates, and message everyone on the Founding List 48 hours before public slots open.</p></details>
         <details data-reveal style="--reveal-delay: 50ms"><summary>Do players or sponsors pay anything today?<span aria-hidden="true">＋</span></summary><p>No — zero payment today. Players only pay the estimated PKR 1,000 entry fee after venue and dates are locked. Sponsors only commit after seeing verified player sign-up numbers and approving final dates.</p></details>
         <details data-reveal style="--reveal-delay: 100ms"><summary>Where in Karachi will matches be played?<span aria-hidden="true">＋</span></summary><p>We’re using the neighborhood breakdown from player sign-ups to pick an accessible, well-lit indoor court closest to where most players live (such as DHA/Clifton, Gulshan/PECHS, or North Nazimabad), with evening and weekend-friendly match slots.</p></details>
         <details data-reveal style="--reveal-delay: 150ms"><summary>Can beginners join, or is this only for pro club players?<span aria-hidden="true">＋</span></summary><p>All levels are welcome. We collect your playing level (Beginner, Intermediate, or Advanced) upfront so we can build fair skill flights and competitive brackets rather than lopsided first-round knockouts.</p></details>
         <details data-reveal style="--reveal-delay: 200ms"><summary>Can my business sponsor with products or vouchers instead of cash?<span aria-hidden="true">＋</span></summary><p>Yes. Shuttlecocks, rackets, chilled drinks, player kits, discount vouchers, photography, and court support are all welcome. Select “Product / service contribution” in the sponsor form.</p></details>
-        <details data-reveal style="--reveal-delay: 250ms"><summary>How can I help make sure Karachi Open actually launches?<span aria-hidden="true">＋</span></summary><p>Add your name above and tap the WhatsApp share button on your Founding Player Pass to drop the link in your badminton club or doubles group — hitting 64 players fast is what unlocks the venue.</p></details>
+        <details data-reveal style="--reveal-delay: 250ms"><summary>How can I help make sure Karachi Open actually launches?<span aria-hidden="true">＋</span></summary><p>Add your name above and tap the WhatsApp share button on your Founding Player Pass to drop the link in your badminton club or doubles group — hitting <span data-target-players>32</span> players fast is what unlocks the venue.</p></details>
       </div>
     </section>
   </main>

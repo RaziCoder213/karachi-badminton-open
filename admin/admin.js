@@ -568,8 +568,8 @@ function renderSettingsForm() {
   form.elements.venue_name.value = s.venue_name || '';
   form.elements.entry_fee_pkr.value = s.entry_fee_pkr ?? 1000;
   form.elements.winner_prize_pkr.value = s.winner_prize_pkr ?? 15000;
-  form.elements.max_players.value = s.max_players ?? 64;
-  form.elements.max_doubles_teams.value = s.max_doubles_teams ?? 32;
+  form.elements.max_players.value = s.max_players ?? 32;
+  form.elements.max_doubles_teams.value = s.max_doubles_teams ?? 16;
   form.elements.organizer_phone.value = s.organizer_phone || '';
   form.elements.organizer_email.value = s.organizer_email || '';
   form.elements.payment_instructions.value = s.payment_instructions || '';
@@ -756,13 +756,14 @@ async function copyOutreachPitch(kind) {
   const feeStr = formatPkr(s.entry_fee_pkr || 1000);
   const prizeStr = formatPkr(s.winner_prize_pkr || 15000);
   const playerCount = dv.player_count || 0;
-  const target = dv.player_target || s.max_players || 64;
+  const target = dv.player_target || s.max_players || 32;
+  const spectatorBand = target <= 36 ? '80–150' : '150–250';
   const topArea = dv.top_areas?.[0]?.area || 'DHA / Gulshan / PECHS';
 
   const text =
     kind === 'player'
-      ? `Salam everyone! We’re checking demand for Karachi Badminton Open (Edition 01) — a 5-day indoor tournament with Beginner, Intermediate & Advanced skill flights, Singles & Doubles, match photography, and a ${prizeStr} target prize pool.\n\nZero payment today (est. ${feeStr} entry only if we launch). Already ${playerCount}/${target} players in — drop your name & Karachi area in 30 seconds so we pick the closest venue and unlock Edition 01:\n${siteUrl}`
-      : `Salam! We’re validating Karachi Badminton Open (Edition 01) — a 5-day indoor community tournament targeting ${target}+ Karachi players and 150–250 spectators across ${topArea} (already ${playerCount} players signed up).\n\nWe’re opening non-binding Founding Sponsor holds (PKR 2,500–25,000 or product/voucher barter) — zero payment until player demand locks and you approve final dates. Take a quick look at the tiers:\n${siteUrl}#sponsors`;
+      ? `Salam everyone! We’re checking demand for Karachi Badminton Open (Edition 01) — a tight ${target}-player indoor tournament with Beginner, Intermediate & Advanced skill flights, Singles & Doubles, match photography, and a ${prizeStr} target prize pool.\n\nZero payment today (est. ${feeStr} entry only if we launch). Already ${playerCount}/${target} players in — drop your name & Karachi area in 30 seconds so we pick the closest venue and unlock Edition 01:\n${siteUrl}`
+      : `Salam! We’re validating Karachi Badminton Open (Edition 01) — a 5-day indoor community tournament targeting ${target}+ Karachi players and ${spectatorBand} spectators across ${topArea} (already ${playerCount} players signed up).\n\nWe’re opening non-binding Founding Sponsor holds (PKR 2,500–25,000 or product/voucher barter) — zero payment until player demand locks and you approve final dates. Take a quick look at the tiers:\n${siteUrl}#sponsors`;
 
   try {
     await navigator.clipboard.writeText(text);
