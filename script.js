@@ -46,7 +46,7 @@ const SPONSOR_TIERS_INFO = {
     desc: 'Headline naming rights (“Karachi Open presented by Your Brand”) with center-court dominance across all 5 evenings and finals trophy handoff.',
     footprint: 'Primary Backdrop + On-Ground Booth + Sampling Table',
     digital: 'Dedicated Reel Spotlight + Watermark on Match Highlights',
-    reach: '64+ Players · 150–250 Spectators · Karachi Club Shares',
+    reach: '32+ Players · 80–150 Spectators · Karachi Club Shares',
     risk: 'PKR 0 Today · Pay Only After Demand Locks',
     note: 'Includes verified post-demand Karachi player breakdown before you confirm.',
     cta: 'Hold Title Partner Interest (PKR 0 Today)'
@@ -57,7 +57,7 @@ const SPONSOR_TIERS_INFO = {
     desc: 'High-visibility courtside branding across all five tournament days, tagged match highlights, and direct product/voucher drops in every player kit.',
     footprint: 'Featured Court Banner + Event-Day Display Corner',
     digital: 'Tagged Mentions Across Match Reels & Photo Packs',
-    reach: '64+ Active Players + Weekend Finals Crowd',
+    reach: '32+ Active Players + Weekend Finals Crowd',
     risk: 'PKR 0 Today · Non-Binding Category Hold',
     note: 'Ideal for cafes, sports shops, gyms, and growing local consumer brands.',
     cta: 'Hold Gold Partner Interest (PKR 0 Today)'
@@ -68,7 +68,7 @@ const SPONSOR_TIERS_INFO = {
     desc: 'Back grassroots Karachi badminton and put your brand voucher or giveaway directly into every player’s hands at check-in.',
     footprint: 'Official Partner Wall + Check-In Desk Voucher Drop',
     digital: 'Partner Group Feature + Post-Event Photo Pack Mention',
-    reach: 'Direct Hand-to-Hand Reach Across 64+ Karachi Players',
+    reach: 'Direct Hand-to-Hand Reach Across 32+ Karachi Players',
     risk: 'PKR 0 Today · Non-Binding Hold',
     note: 'Zero upfront invoice — confirm only after venue and dates are locked.',
     cta: 'Hold Community Partner Interest (PKR 0 Today)'
@@ -90,7 +90,7 @@ const SPONSOR_TIERS_INFO = {
     desc: 'Contribute shuttlecocks, chilled hydration, energy snacks, player tees, physio recovery, photography, or discount vouchers instead of cash.',
     footprint: 'Courtside Hydration / Gear / Recovery Activation',
     digital: 'Tagged Reels, Player Shoutouts & Partner Wall Credit',
-    reach: 'Direct Product Trial With 64+ Players & Spectators',
+    reach: 'Direct Product Trial With 32+ Players & Spectators',
     risk: 'PKR 0 Cash · Confirmed Only Once Venue Locks',
     note: 'Tell us what you can supply and we will match your exposure tier.',
     cta: 'Offer In-Kind / Product Support (PKR 0 Today)'
@@ -113,8 +113,8 @@ let liveAvailability = {
     venue_name: 'Indoor Venue, Karachi (TBC)',
     entry_fee_pkr: 1000,
     winner_prize_pkr: 15000,
-    max_players: 64,
-    max_doubles_teams: 32,
+    max_players: 32,
+    max_doubles_teams: 16,
     organizer_phone: '03161412633',
     organizer_email: 'codingwithrazi@gmail.com',
     payment_instructions: ''
@@ -124,12 +124,12 @@ let liveAvailability = {
     reserved_slots: 0,
     confirmed_players: 0,
     waitlisted_players: 0,
-    remaining_slots: 64,
+    remaining_slots: 32,
     is_full: false
   },
   demand: {
     player_count: 0,
-    player_target: 64,
+    player_target: 32,
     player_progress_pct: 0,
     sponsor_interest_count: 0,
     sponsor_target: 5,
@@ -467,28 +467,31 @@ function renderAreaVoteChips(topAreas) {
 }
 
 function updateMilestones(playerCount, playerTarget) {
-  const m16 = document.getElementById('milestone-16');
-  const m32 = document.getElementById('milestone-32');
-  const m64 = document.getElementById('milestone-64');
+  const m1 = document.getElementById('milestone-tier-1');
+  const m2 = document.getElementById('milestone-tier-2');
+  const m3 = document.getElementById('milestone-tier-3');
   const nextGoalEl = document.getElementById('pulse-next-goal');
 
   const t1 = Math.max(1, Math.round(playerTarget * 0.25));
   const t2 = Math.max(2, Math.round(playerTarget * 0.5));
   const t3 = Math.max(4, playerTarget);
 
-  if (m16) {
-    m16.classList.toggle('is-unlocked', playerCount >= t1);
-    const strong = m16.querySelector('strong');
+  if (m1) {
+    m1.classList.toggle('is-unlocked', playerCount >= t1);
+    m1.dataset.target = String(t1);
+    const strong = m1.querySelector('strong');
     if (strong) strong.textContent = String(t1);
   }
-  if (m32) {
-    m32.classList.toggle('is-unlocked', playerCount >= t2);
-    const strong = m32.querySelector('strong');
+  if (m2) {
+    m2.classList.toggle('is-unlocked', playerCount >= t2);
+    m2.dataset.target = String(t2);
+    const strong = m2.querySelector('strong');
     if (strong) strong.textContent = String(t2);
   }
-  if (m64) {
-    m64.classList.toggle('is-unlocked', playerCount >= t3);
-    const strong = m64.querySelector('strong');
+  if (m3) {
+    m3.classList.toggle('is-unlocked', playerCount >= t3);
+    m3.dataset.target = String(t3);
+    const strong = m3.querySelector('strong');
     if (strong) strong.textContent = String(t3);
   }
 
@@ -598,6 +601,14 @@ function renderSponsorSimulator(tierKey) {
     }
   }
 
+  const maxPlayers = Number(liveAvailability.settings?.max_players || 32);
+  const spectatorBand = maxPlayers <= 36 ? '80–150' : '150–250';
+  const reachText = info.reach
+    .replace(/\b\d+\+ Players/g, `${maxPlayers}+ Players`)
+    .replace(/\b\d+\+ Active Players/g, `${maxPlayers}+ Active Players`)
+    .replace(/\b\d+\+ Karachi Players/g, `${maxPlayers}+ Karachi Players`)
+    .replace(/80–150 Spectators|150–250 Spectators/g, `${spectatorBand} Spectators`);
+
   const set = (id, text) => {
     const el = document.getElementById(id);
     if (el) el.textContent = text;
@@ -607,7 +618,7 @@ function renderSponsorSimulator(tierKey) {
   set('sim-tier-desc', info.desc);
   set('sim-footprint', info.footprint);
   set('sim-digital', info.digital);
-  set('sim-reach', info.reach);
+  set('sim-reach', reachText);
   set('sim-risk', info.risk);
   set('sim-foot-note', info.note);
   set('sim-cta-label', info.cta);
@@ -666,6 +677,22 @@ function renderDemandPulse(data) {
   }
   animateTextCounter(heroSponsorsStat, d.sponsor_interest_count, n => String(n));
   heroSponsorsLabel.textContent = d.sponsor_interest_count === 1 ? 'BRAND INTERESTED' : 'BRANDS INTERESTED';
+
+  const pulseKicker = document.getElementById('pulse-kicker');
+  if (pulseKicker) {
+    pulseKicker.textContent = `ROAD TO ${d.player_target} · LIVE DEMAND PULSE`;
+  }
+  document.querySelectorAll('[data-ticker-goal]').forEach(el => {
+    el.textContent = `${s.max_players}-PLAYER LAUNCH GOAL`;
+  });
+  document.querySelectorAll('[data-target-players]').forEach(el => {
+    el.textContent = String(s.max_players);
+  });
+  const sponsorAudienceStat = document.getElementById('sponsor-audience-stat');
+  if (sponsorAudienceStat) {
+    const spectatorBand = s.max_players <= 36 ? '80–150' : '150–250';
+    sponsorAudienceStat.textContent = `${s.max_players}+ players & ${spectatorBand} spectators`;
+  }
 
   const pulseStatusTag = document.getElementById('pulse-status-tag');
   const pulseRatio = document.getElementById('pulse-player-ratio');

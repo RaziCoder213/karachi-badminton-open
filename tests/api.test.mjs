@@ -59,9 +59,10 @@ test('GET /api/health and GET /api/availability return 200 without PII', async (
   assert.equal(availRes.status, 200);
   const avail = await availRes.json();
   assert.equal(avail.ok, true);
-  assert.equal(avail.settings.max_players, 64);
+  assert.equal(avail.settings.max_players, 32);
+  assert.equal(avail.settings.max_doubles_teams, 16);
   assert.equal(typeof avail.counts.remaining_slots, 'number');
-  assert.equal(avail.demand.player_target, 64);
+  assert.equal(avail.demand.player_target, 32);
   assert.equal(typeof avail.demand.player_count, 'number');
   assert.equal(typeof avail.demand.sponsor_interest_count, 'number');
   assert.ok(Array.isArray(avail.demand.top_areas));
